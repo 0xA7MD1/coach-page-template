@@ -4,7 +4,7 @@
     "source": "https://www.snapchat.com/@mg_healthy",
     "coach": {
       "theme": "midnight",
-      "accent": "",
+      "accent": "#E1251B",
       "name": "كوتش عبدالمحسن",
       "title": "لاعب ومدرب لياقة بدنية",
       "city": "الرياض",
@@ -46,7 +46,8 @@
       ],
       "social": {
         "snapchat": "https://www.snapchat.com/@mg_healthy"
-      }
+      },
+      "heroStyle": "photo"
     }
   },
   {

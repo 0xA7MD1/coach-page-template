@@ -535,6 +535,35 @@ section{padding-top:var(--section-gap)}
 [data-theme="volt"] .cta-bar{background:rgba(0,0,0,.92);border-top-color:var(--border)}
 [data-theme="volt"] .switch button[aria-pressed="true"]{box-shadow:none}
 
+/* ===== لون مخصص في midnight: يمشي على الأزرار والتذييل بدل الوردي ===== */
+body.custom-accent[data-theme="midnight"]{--accent-soft:color-mix(in srgb,var(--accent) 16%,#0A0A0B);--tile-accent-bg:color-mix(in srgb,var(--accent) 18%,#0A0A0B);
+  --tile-accent-fg:var(--accent);--highlight:var(--accent);--avatar-bg:var(--accent);--ring-focus:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+body.custom-accent[data-theme="midnight"] .b-accent{background:var(--accent);color:#fff;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),0 6px 0 -2px color-mix(in srgb,var(--accent) 55%,#000),0 10px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+body.custom-accent[data-theme="midnight"] .closing{background:linear-gradient(180deg,#0A0A0B 0%,color-mix(in srgb,var(--accent) 16%,#0A0A0B) 38%,color-mix(in srgb,var(--accent) 50%,#0A0A0B) 70%,var(--accent) 100%)}
+/* ===== هيرو بالصورة (heroStyle: "photo"): صورة المدرب هي البطل، والكلام بجنبها ===== */
+body.hero-photo .floaters{display:none!important}
+body.hero-photo .hero{display:grid;gap:var(--space-8);text-align:start;min-height:0;padding:var(--space-6) 0 var(--space-12)}
+body.hero-photo .hero-copy{max-width:none;margin:0}
+body.hero-photo .hero-copy::before{display:none}
+body.hero-photo .hero .ctas{justify-content:flex-start}
+body.hero-photo .hero p.intro{margin:var(--space-5) 0 var(--space-8);max-width:44ch}
+body.hero-photo .headline{font-size:clamp(40px,10vw,64px);text-wrap:balance}
+body.hero-photo .hero-media{display:block;order:-1;aspect-ratio:1/1;border-radius:28px;
+  background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--accent) 55%,#000),#0A0A0B 75%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px color-mix(in srgb,var(--accent) 28%,transparent)}
+body.hero-photo .hero-media img{object-position:50% 20%}
+body.hero-photo .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.25) 34%,transparent 58%)}
+body.hero-photo .mock,body.hero-photo .hero-tag{display:none}
+body.hero-photo .hm-cap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:absolute;inset-inline:0;bottom:0;z-index:2;padding:22px 24px;color:#fff}
+body.hero-photo .hm-label{padding:5px 12px;border-radius:var(--radius-pill);background:var(--accent);color:#fff;font-size:13px;font-weight:700}
+body.hero-photo .hm-name{font-size:clamp(26px,5vw,40px);line-height:1.15}
+body.hero-photo .hm-sub{color:#D6D7DC;font-size:15px}
+@media(min-width:900px){
+  body.hero-photo .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:var(--space-16);padding:var(--space-16) 0 var(--space-20)}
+  body.hero-photo .hero-media{order:0;aspect-ratio:4/5}
+  body.hero-photo .headline{font-size:clamp(44px,5vw,76px)}
+}
 /* ===== sand: على نمط ممتلكات (الستايل والحركة فقط، بهوية المدرب) ===== */
 .sand-only,.kw,.rot,.seg,.badges,.mock,.eb,.wm{display:none}
 [data-theme="sand"]{--grad-frame:
@@ -895,7 +924,8 @@ const setTheme = t => {
 setTheme(C.theme);
 const nb = document.querySelector(".notice");
 if (nb) { document.body.classList.add("has-notice"); const nh = () => document.body.style.setProperty("--notice-h", nb.offsetHeight + "px"); nh(); addEventListener("resize", nh); }
-if (/^#[0-9a-f]{3,8}$/i.test(C.accent||"")) document.body.style.setProperty("--accent", C.accent);
+if (/^#[0-9a-f]{3,8}$/i.test(C.accent||"")) { document.body.style.setProperty("--accent", C.accent); document.body.classList.add("custom-accent"); }
+if (C.heroStyle === "photo") document.body.classList.add("hero-photo");
 document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t)));
 
 /* سلايدر قبل/بعد */
