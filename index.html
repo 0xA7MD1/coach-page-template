@@ -17,6 +17,7 @@
 <script>
 const COACH = {
   sample: true,                 // true = يظهر شريط "بيانات تجريبية". اجعلها false لمدرب حقيقي
+  notice: "",                   // شريط ثابت أعلى الصفحة، مثل "نموذج صفحة مقترح لـ ... · غير رسمي". فاضي = يختفي
   theme: "midnight",            // midnight (داكن أخضر) | volt (أسود أصفر) | sand (فاتح ذهبي)
   accent: "",                   // لون مميز مخصص اختياري يتجاوز لون الثيم، مثل "#FF6B00"
   themeSwitcher: true,          // زر تبديل الثيم للمعاينة فقط. اجعلها false قبل الإرسال للمدرب
@@ -65,6 +66,7 @@ const COACH = {
 
   currency: "ر.س",
   vatIncluded: true,            // true = "شامل الضريبة" ، false = "+ ضريبة 15٪"
+  // price: null في أي باقة = يظهر "السعر عند التواصل" بدل الرقم
   packages: [
     { name: "شهري",     months: 1, price: 399,  featured: false,
       features: ["برنامج تمارين", "خطة تغذية", "متابعة أسبوعية", "شات مع المدرب"] },
@@ -96,6 +98,7 @@ const COACH = {
 
   social: { instagram: "", x: "", tiktok: "", snapchat: "", youtube: "" },   // روابط كاملة
   links: { privacy: "", terms: "", refund: "" },
+  footNote: "المحتوى ليس بديلاً عن الاستشارة الطبية",   // سطر صغير في التذييل. فاضي = يختفي
 
   // ترتيب الأقسام. احذف اسم القسم عشان تخفيه
   sections: ["hero", "stats", "about", "transformations", "packages", "steps", "testimonials", "faq"]
@@ -189,6 +192,9 @@ section{padding-top:var(--section-gap)}
 
 /* شريط بيانات تجريبية */
 .sample{background:var(--accent-soft);color:var(--text);font-size:13px;text-align:center;padding:6px var(--gutter)}
+.notice{position:sticky;top:0;z-index:60;background:#111;color:#fff;font-size:12.5px;line-height:1.5;text-align:center;padding:5px var(--gutter);border-bottom:1px solid rgba(255,255,255,.18)}
+.price b.ask{font-size:26px}
+.has-notice .top{top:var(--notice-h,30px)}
 
 /* الهيدر */
 .top{position:sticky;top:0;z-index:20;height:var(--header-height);background:color-mix(in srgb,var(--bg) 86%,transparent);
@@ -631,6 +637,7 @@ const C = COACH;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^(https?:|data:image\/)/i.test(String(u||"").trim()) ? esc(u.trim()) : "";
 const fmt = n => Number(n).toLocaleString("en-US");
+const hasPrice = p => p && p.price != null && p.price !== "" && !isNaN(Number(p.price));
 
 /* أيقونات (بنمط Lucide) */
 const P = {
@@ -719,7 +726,7 @@ const S = {
         <div class="mk-body"><div class="mk-photo">${media(C.photo, heroArt(), C.name)}</div>
         <div class="mk-side"><div class="mk-hi">${esc(C.title || C.name)}</div>
           ${C.stats?.length ? `<div class="mk-stats">${C.stats.slice(0,3).map(s=>`<div><b class="num">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div>` : ""}
-          ${f ? `<div class="mk-pkg"><span class="mk-l">${f.featured ? "الأكثر طلباً" : "باقة"}</span><b>${esc(f.name)} · <span class="num">${fmt(f.price)}</span> ${esc(C.currency)}</b><ul>${(f.features||[]).slice(0,3).map(x=>`<li>${ico("check")}${esc(x)}</li>`).join("")}</ul></div>` : ""}
+          ${f ? `<div class="mk-pkg"><span class="mk-l">${f.featured ? "الأكثر طلباً" : "باقة"}</span><b>${esc(f.name)}${hasPrice(f) ? ` · <span class="num">${fmt(f.price)}</span> ${esc(C.currency)}` : ""}</b><ul>${(f.features||[]).slice(0,3).map(x=>`<li>${ico("check")}${esc(x)}</li>`).join("")}</ul></div>` : ""}
         </div></div></div>`; })()}
       <div class="hm-cap"><span class="hm-label">${esc(C.title || "المدرب")}</span><b class="display hm-name">${esc(C.name)}</b>${C.city||C.mode ? `<span class="hm-sub">${esc([C.city, C.mode].filter(Boolean).join(" · "))}</span>` : ""}</div>
     </div>
@@ -760,17 +767,17 @@ const S = {
   },
 
   packages: () => C.packages?.length ? `<section id="packages">
-    <span class="eb">${ico("gem")}الباقات</span><h2 class="display h1">الباقات والأسعار</h2>
-    <p class="lead">الأسعار بالريال ${C.vatIncluded ? "وشاملة ضريبة القيمة المضافة" : "وتضاف لها ضريبة القيمة المضافة ١٥٪"}.</p>
+    <span class="eb">${ico("gem")}الباقات</span><h2 class="display h1">${C.packages.some(hasPrice) ? "الباقات والأسعار" : "الباقات"}</h2>
+    <p class="lead">${C.packages.some(hasPrice) ? `الأسعار بالريال ${C.vatIncluded ? "وشاملة ضريبة القيمة المضافة" : "وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : "راسلني واتساب وأعطيك التفاصيل والسعر المناسب لهدفك."}</p>
     <div class="pk">${C.packages.map(p => {
-      const per = p.months > 1 ? `يعادل <span class="num">${fmt(Math.round(p.price/p.months))}</span> ${esc(C.currency)} بالشهر` : "يتجدد شهرياً بطلبك";
+      const per = !hasPrice(p) ? "" : p.months > 1 ? `يعادل <span class="num">${fmt(Math.round(p.price/p.months))}</span> ${esc(C.currency)} بالشهر` : "يتجدد شهرياً بطلبك";
       const card = `<div class="card pkg ${p.featured?"feat":""}">
         ${p.featured ? `<span class="pop">الأكثر طلباً</span>` : ""}
         <h3>${esc(p.name)}</h3>
-        <div class="price"><b class="num">${fmt(p.price)}</b><span class="muted">${esc(C.currency)}</span></div>
-        <div class="price-sub">${per} · ${C.vatIncluded ? "شامل الضريبة" : "+ ضريبة ١٥٪"}</div>
+        ${hasPrice(p) ? `<div class="price"><b class="num">${fmt(p.price)}</b><span class="muted">${esc(C.currency)}</span></div>
+        <div class="price-sub">${per} · ${C.vatIncluded ? "شامل الضريبة" : "+ ضريبة ١٥٪"}</div>` : `<div class="price"><b class="ask">السعر عند التواصل</b></div><div class="price-sub">${p.note ? esc(p.note) : "اسأل عن التفاصيل على واتساب"}</div>`}
         <ul class="feats">${(p.features||[]).map(f=>`<li>${ico("check")}<span>${esc(f)}</span></li>`).join("")}</ul>
-        <a class="btn block md ${p.featured?"b-accent":"b-primary"}" href="${subUrl(p.name)}" target="_blank" rel="noopener">اشترك في ${esc(p.name)}</a>
+        <a class="btn block md ${p.featured?"b-accent":"b-primary"}" href="${hasPrice(p) ? subUrl(p.name) : wa(`السلام عليكم، أبي أستفسر عن ${p.name}`)}" target="_blank" rel="noopener">${hasPrice(p) ? "اشترك في" : "اسأل عن"} ${esc(p.name)}</a>
       </div>`;
       return p.featured ? `<div class="pkg-frame" style="display:flex;flex-direction:column">${card}</div>` : card;
     }).join("")}</div>
@@ -799,6 +806,7 @@ const SOC = {instagram:"إنستقرام",x:"إكس",tiktok:"تيك توك",snap
 const legal = [["privacy","سياسة الخصوصية"],["terms","الشروط"],["refund","سياسة الاسترجاع"]].filter(([k])=>safeUrl(C.links?.[k]));
 
 document.getElementById("app").innerHTML = `
+  ${C.notice ? `<div class="notice" role="note">${esc(C.notice)}</div>` : ""}
   ${C.sample ? `<div class="sample">بيانات تجريبية للمعاينة. استبدلها ببيانات المدرب قبل الإرسال.</div>` : ""}
   ${C.offer?.label ? `<div class="topbar"><span>${esc(C.offer.label)}</span>${C.offer.endsAt ? `<span class="cd num" data-end="${esc(C.offer.endsAt)}">--d --:--:--</span>` : ""}<a href="${C.packages?.length ? "#packages" : subUrl()}">شوف الباقات ‹</a></div>` : ""}
   <header class="top"><div class="wrap">
@@ -820,7 +828,7 @@ document.getElementById("app").innerHTML = `
     </div>
     <div class="foot">
       <nav>${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}${legal.map(([k,l])=>`<a href="${safeUrl(C.links[k])}" target="_blank" rel="noopener">${l}</a>`).join("")}</nav>
-      <span>© <span class="num">${new Date().getFullYear()}</span> ${esc(C.name)} · المحتوى ليس بديلاً عن الاستشارة الطبية</span>
+      <span>© <span class="num">${new Date().getFullYear()}</span> ${esc(C.name)}${(C.footNote ?? "المحتوى ليس بديلاً عن الاستشارة الطبية") ? " · " + esc(C.footNote ?? "المحتوى ليس بديلاً عن الاستشارة الطبية") : ""}</span>
     </div>
   </div><div class="wordmark" aria-hidden="true">${esc(C.name)}</div>
   <svg class="wm" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><text x="600" y="200" text-anchor="middle">${esc(shortName)}</text></svg></footer>
@@ -836,6 +844,8 @@ const setTheme = t => {
   document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === document.body.dataset.theme));
 };
 setTheme(C.theme);
+const nb = document.querySelector(".notice");
+if (nb) { document.body.classList.add("has-notice"); const nh = () => document.body.style.setProperty("--notice-h", nb.offsetHeight + "px"); nh(); addEventListener("resize", nh); }
 if (/^#[0-9a-f]{3,8}$/i.test(C.accent||"")) document.body.style.setProperty("--accent", C.accent);
 document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t)));
 
@@ -914,7 +924,7 @@ const ld = document.createElement("script"); ld.type = "application/ld+json";
 ld.textContent = JSON.stringify({
   "@context": "https://schema.org", "@type": "Person", name: C.name, jobTitle: C.title, description: desc,
   image: C.photo || undefined, address: C.city ? {"@type": "PostalAddress", addressLocality: C.city, addressCountry: "SA"} : undefined,
-  makesOffer: (C.packages||[]).map(p => ({"@type": "Offer", name: p.name, price: p.price, priceCurrency: "SAR"}))
+  makesOffer: (C.packages||[]).map(p => hasPrice(p) ? {"@type": "Offer", name: p.name, price: p.price, priceCurrency: "SAR"} : {"@type": "Offer", name: p.name})
 });
 document.head.appendChild(ld);
 }
