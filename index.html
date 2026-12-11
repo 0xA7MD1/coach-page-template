@@ -390,8 +390,8 @@ section{padding-top:var(--section-gap)}
 /* شاشة كبيرة: عمودين متناظرين على الجانبين، والنص في الوسط بدون أي تغطية */
 @media(min-width:900px){
   [data-theme="midnight"] .hero{padding:96px 0 120px;min-height:760px;display:flex;flex-direction:column;justify-content:center}
-  [data-theme="midnight"] .hero-copy{max-width:min(60%,700px)}
-  [data-theme="midnight"] .headline{font-size:clamp(44px,6.2vw,88px)}
+  [data-theme="midnight"] .hero-copy{max-width:min(62%,760px)}
+  [data-theme="midnight"] .headline{font-size:clamp(40px,5.2vw,76px)}
   [data-theme="midnight"] .floaters{display:block;position:absolute;inset:0;margin:0;padding:0;pointer-events:none}
   [data-theme="midnight"] .fl{position:absolute;display:block!important;transform:none;animation:fl-bob 7s ease-in-out infinite}
   [data-theme="midnight"] .fl0,[data-theme="midnight"] .fl3{width:16%;top:3%;aspect-ratio:4/5}
@@ -481,14 +481,14 @@ section{padding-top:var(--section-gap)}
 [data-theme="volt"] .step p{font-size:16px}
 [data-theme="volt"] .faq details{background:var(--surface-1);box-shadow:inset 0 0 0 1px var(--border)}
 /* الختام: بطاقة زرقاء مع توهج بدل القسم الأبيض */
-[data-theme="volt"] .closing{background:transparent;color:#fff;border-radius:0;padding-top:var(--space-20);overflow:hidden}
+[data-theme="volt"] .closing{background:transparent;color:#fff;border-radius:0;padding-top:var(--space-8);overflow:hidden}
 [data-theme="volt"] .closing-in{position:relative;padding-top:var(--space-12)}
 [data-theme="volt"] .closing-in>*{position:relative;z-index:1}
 [data-theme="volt"] .closing-in>h2,[data-theme="volt"] .closing-in>.ctas{text-align:center;justify-content:center}
 [data-theme="volt"] .closing-in>.ctas{margin:var(--space-10) 0 var(--space-20)}
 /* توهج ينطفي بنعومة من كل الجهات، بلا حافة */
 [data-theme="volt"] .closing-in::before{content:"";position:absolute;z-index:0;top:-60px;left:50%;width:min(1100px,120%);height:560px;transform:translateX(-50%);pointer-events:none;
-  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(180,200,255,.24) 0%,rgba(140,160,240,.10) 45%,rgba(140,160,240,.03) 65%,transparent 78%);filter:blur(24px)}
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(180,200,255,.32) 0%,rgba(140,160,240,.13) 45%,rgba(140,160,240,.04) 65%,transparent 78%);filter:blur(24px)}
 [data-theme="volt"] .closing .h-soft{background:var(--grad-headline);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme="volt"] .closing .b-light{background:var(--accent);color:var(--accent-contrast);box-shadow:0 4px 0 #9DB300}
 [data-theme="volt"] .closing .b-ghost{color:#fff;box-shadow:inset 0 0 0 1px var(--border-strong);background:#050505}
