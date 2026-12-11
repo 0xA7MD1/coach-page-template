@@ -896,7 +896,7 @@ document.getElementById("app").innerHTML = `
       ${contactBtn("b-ghost")}
     </div>
     <div class="foot-cols">
-      <div><b>الصفحة</b>${[["about",cg("عن المدرب","عن المدربة")],["transformations","النتائج","results"],["packages","الباقات"],["steps","كيف يشتغل","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
+      <div><b>الصفحة</b>${[["about",cg("عن المدرب","عن المدربة")],["transformations","النتائج","results"],["packages","الباقات"],["steps",C.stepsTitle || "كيف يشتغل","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
       <div><b>تواصل</b>${waNum ? `<a href="${wa()}" target="_blank" rel="noopener">واتساب</a>` : altUrl ? `<a href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : ""}${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}</div>
       ${legal.length ? `<div><b>معلومات</b>${legal.map(([k,l])=>`<a href="${safeUrl(C.links[k])}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
     </div>
