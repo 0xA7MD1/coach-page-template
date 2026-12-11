@@ -711,6 +711,13 @@ const ico = (n, cls="") => `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="no
 const waNum = String(C.whatsapp||"").replace(/\D/g,"");
 const wa = msg => waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg || C.whatsappMessage || "")}` : "#";
 const subUrl = pkg => safeUrl(C.subscribeUrl) || wa(pkg ? `السلام عليكم كابتن، أبي أشترك في باقة ${pkg}` : "السلام عليكم كابتن، أبي أشترك");
+const cg = (m, f) => (C.coachGender || C.gender) === "f" ? f : m;
+const altUrl = safeUrl(C.contactUrl);
+const contactHref = msg => waNum ? wa(msg) : (altUrl || "#");
+const contactBtn = (cls, waCls = "") => waNum ? `<a class="btn lg ${cls}${waCls}" href="${wa()}" target="_blank" rel="noopener">${ico("wa")} تواصل واتساب</a>`
+  : altUrl ? `<a class="btn lg ${cls}" href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : "";
+const reach = waNum ? g("راسلني واتساب", "راسليني واتساب") : g("تواصل معي", "تواصلي معي");
+const ctaMain = C.ctaText || g("اشترك الآن","اشتركي الآن");
 const initial = (C.name||"م").replace(/^(كابتن|الكابتن|المدرب|المدربة|coach)\s+/i,"").trim().charAt(0);
 
 /* رسومات بديلة لما ما فيه صور (المعاينة لا تحمّل صوراً خارجية) */
@@ -778,8 +785,8 @@ const S = {
       <h1 class="display headline"><span class="h-strong">${swash(C.headline?.[0])}</span><span class="h-soft">${esc(C.headline?.[1])}</span>${C.rotate?.length ? `<span class="rot" aria-hidden="true">${C.rotate.map((r,i)=>`<span class="${i===0?"on":""}">${esc(r)}</span>`).join("")}</span>` : ""}</h1>
       ${C.intro || C.modes?.length ? `<p class="intro" id="intro">${esc(C.intro)}</p>` : ""}
       <div class="ctas">
-        <a class="btn lg b-accent" href="${C.packages?.length ? "#packages" : subUrl()}">${g("اشترك الآن","اشتركي الآن")} ${ico("arrow","flip")}</a>
-        ${waNum ? `<a class="btn lg b-outline wa-btn" href="${wa()}" target="_blank" rel="noopener">${ico("wa")} تواصل واتساب</a>` : ""}
+        <a class="btn lg b-accent" href="${C.packages?.length ? "#packages" : subUrl()}">${esc(ctaMain)} ${ico("arrow","flip")}</a>
+        ${contactBtn("b-outline", " wa-btn")}
         ${C.sections.includes("transformations") ? `<a class="btn lg see-btn sand-only" href="#results">${g("شوف النتائج","شوفي النتائج")}</a>` : ""}
       </div>
       ${C.badges?.length ? `<ul class="badges">${C.badges.map((b,i)=>`<li>${ico(["check","users","award"][i%3])}${esc(b)}</li>`).join("")}</ul>` : ""}
@@ -795,7 +802,7 @@ const S = {
           ${C.stats?.length ? `<div class="mk-stats">${C.stats.slice(0,3).map(s=>`<div><b class="num">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div>` : ""}
           ${f ? `<div class="mk-pkg"><span class="mk-l">${f.featured && C.packages.length > 1 ? "الأكثر طلباً" : "باقة"}</span><b>${esc(f.name)}${hasPrice(f) ? ` · <span class="num">${fmt(f.price)}</span> ${esc(C.currency)}` : ""}</b><ul>${(f.features||[]).slice(0,3).map(x=>`<li>${ico("check")}${esc(x)}</li>`).join("")}</ul></div>` : ""}
         </div></div></div>`; })()}
-      <div class="hm-cap"><span class="hm-label">${esc(C.title || g("المدرب","المدربة"))}</span><b class="display hm-name">${esc(C.name)}</b>${C.city||C.mode ? `<span class="hm-sub">${esc([C.city, C.mode].filter(Boolean).join(" · "))}</span>` : ""}</div>
+      <div class="hm-cap"><span class="hm-label">${esc(C.title || cg("المدرب","المدربة"))}</span><b class="display hm-name">${esc(C.name)}</b>${C.city||C.mode ? `<span class="hm-sub">${esc([C.city, C.mode].filter(Boolean).join(" · "))}</span>` : ""}</div>
     </div>
   </section>`,
 
@@ -835,23 +842,23 @@ const S = {
 
   packages: () => C.packages?.length ? `<section id="packages">
     <span class="eb">${ico("gem")}الباقات</span><h2 class="display h1">${C.packages.some(hasPrice) ? "الباقات والأسعار" : "الباقات"}</h2>
-    <p class="lead">${C.packages.some(hasPrice) ? `الأسعار بالريال ${C.vatIncluded ? "وشاملة ضريبة القيمة المضافة" : "وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : g("راسلني واتساب وأعطيك التفاصيل والسعر المناسب لهدفك.","راسليني واتساب وأعطيك التفاصيل والسعر المناسب لهدفك.")}</p>
+    <p class="lead">${C.packages.some(hasPrice) ? `الأسعار بالريال ${C.vatIncluded ? "وشاملة ضريبة القيمة المضافة" : "وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : `${reach} وأعطيك التفاصيل والسعر المناسب لهدفك.`}</p>
     <div class="pk${C.packages.length === 1 ? " solo" : ""}">${C.packages.map(p => {
       const per = !hasPrice(p) ? "" : p.months > 1 ? `يعادل <span class="num">${fmt(Math.round(p.price/p.months))}</span> ${esc(C.currency)} بالشهر` : "يتجدد شهرياً بطلبك";
       const card = `<div class="card pkg ${p.featured?"feat":""}">
         ${p.featured && C.packages.length > 1 ? `<span class="pop">الأكثر طلباً</span>` : ""}
         <h3>${esc(p.name)}</h3>
         ${hasPrice(p) ? `<div class="price"><b class="num">${fmt(p.price)}</b><span class="muted">${esc(C.currency)}</span></div>
-        <div class="price-sub">${per} · ${C.vatIncluded ? "شامل الضريبة" : "+ ضريبة ١٥٪"}</div>` : `<div class="price"><b class="ask">السعر عند التواصل</b></div><div class="price-sub">${p.note ? esc(p.note) : g("اسأل عن التفاصيل على واتساب","اسألي عن التفاصيل على واتساب")}</div>`}
+        <div class="price-sub">${per} · ${C.vatIncluded ? "شامل الضريبة" : "+ ضريبة ١٥٪"}</div>` : `<div class="price"><b class="ask">السعر عند التواصل</b></div><div class="price-sub">${p.note ? esc(p.note) : (waNum ? g("اسأل عن التفاصيل على واتساب","اسألي عن التفاصيل على واتساب") : g("اسأل عن التفاصيل","اسألي عن التفاصيل"))}</div>`}
         <ul class="feats">${(p.features||[]).map(f=>`<li>${ico("check")}<span>${esc(f)}</span></li>`).join("")}</ul>
-        <a class="btn block md ${p.featured?"b-accent":"b-primary"}" href="${hasPrice(p) ? subUrl(p.name) : wa(`السلام عليكم، أبي أستفسر عن ${p.name}`)}" target="_blank" rel="noopener">${hasPrice(p) ? g("اشترك في","اشتركي في") : g("اسأل عن","اسألي عن")} ${esc(p.name)}</a>
+        <a class="btn block md ${p.featured?"b-accent":"b-primary"}" href="${hasPrice(p) ? subUrl(p.name) : contactHref(`السلام عليكم، أبي أستفسر عن ${p.name}`)}" target="_blank" rel="noopener">${hasPrice(p) ? g("اشترك في","اشتركي في") : g("اسأل عن","اسألي عن")} ${esc(p.name)}</a>
       </div>`;
       return p.featured ? `<div class="pkg-frame" style="display:flex;flex-direction:column">${card}</div>` : card;
     }).join("")}</div>
   </section>` : "",
 
   steps: () => C.steps?.length ? `<section id="how">
-    <span class="eb">${ico("check")}كيف يشتغل</span><h2 class="display h1">كيف يشتغل البرنامج</h2><p class="lead">من الاشتراك لين أول نتيجة.</p>
+    <span class="eb">${ico("check")}كيف يشتغل</span><h2 class="display h1">${esc(C.stepsTitle || "كيف يشتغل البرنامج")}</h2><p class="lead">${esc(C.stepsLead || "من الاشتراك لين أول نتيجة.")}</p>
     <div class="steps">${C.steps.map((s,i)=>`<div class="step"><span class="n num" data-nn="${String(i+1).padStart(2,"0")}">${i+1}</span><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`).join("")}</div>
   </section>` : "",
 
@@ -863,7 +870,7 @@ const S = {
   </section>` : "",
 
   faq: () => C.faq?.length ? `<section id="faq">
-    <span class="eb">${ico("plus")}أسئلة</span><h2 class="display h1">الأسئلة الشائعة</h2><p class="lead">${g("إذا سؤالك مو هنا، راسلني واتساب.","إذا سؤالك مو هنا، راسليني واتساب.")}</p>
+    <span class="eb">${ico("plus")}أسئلة</span><h2 class="display h1">الأسئلة الشائعة</h2><p class="lead">${`إذا سؤالك مو هنا، ${reach}.`}</p>
     <div class="faq">${C.faq.map(f=>`<details><summary>${esc(f.q)}${ico("plus")}</summary><p>${esc(f.a)}</p></details>`).join("")}</div>
   </section>` : ""
 };
@@ -878,19 +885,19 @@ document.getElementById("app").innerHTML = `
   ${C.offer?.label ? `<div class="topbar"><span>${esc(C.offer.label)}</span>${C.offer.endsAt ? `<span class="cd num" data-end="${esc(C.offer.endsAt)}">--d --:--:--</span>` : ""}<a href="${C.packages?.length ? "#packages" : subUrl()}">${g("شوف","شوفي")} الباقات ‹</a></div>` : ""}
   <header class="top"><div class="wrap">
     <a class="brand" href="#top"><span class="av">${esc(initial)}</span><span>${esc(C.name)}</span></a>
-    <nav class="nav">${C.sections.includes("about")?`<a href="#about">${g("عن المدرب","عن المدربة")}</a>`:""}${C.sections.includes("transformations")?`<a href="#results">النتائج</a>`:""}${C.sections.includes("packages")?`<a href="#packages">الباقات</a>`:""}${C.sections.includes("faq")?`<a href="#faq">الأسئلة</a>`:""}</nav>
-    <a class="btn sm b-primary" href="${C.packages?.length ? "#packages" : subUrl()}">${g("اشترك","اشتركي")}</a>
+    <nav class="nav">${C.sections.includes("about")?`<a href="#about">${cg("عن المدرب","عن المدربة")}</a>`:""}${C.sections.includes("transformations")?`<a href="#results">النتائج</a>`:""}${C.sections.includes("packages")?`<a href="#packages">الباقات</a>`:""}${C.sections.includes("faq")?`<a href="#faq">الأسئلة</a>`:""}</nav>
+    <a class="btn sm b-primary" href="${C.packages?.length ? "#packages" : subUrl()}">${esc(C.ctaShort || g("اشترك","اشتركي"))}</a>
   </div></header>
   <main class="wrap">${(C.sections||[]).map(k => S[k] ? S[k]() : "").join("")}</main>
   <footer class="closing"><div class="wrap closing-in">
     <h2 class="display headline" style="font-size:clamp(32px,6vw,56px)"><span>${words(g("جاهز تبدأ؟","جاهزة تبدئين؟"))}</span><span class="h-soft">${words("أول خطوة رسالة.", 2)}</span></h2>
     <div class="ctas">
       <a class="btn lg b-light" href="${C.packages?.length ? "#packages" : subUrl()}">${g("اختر باقتك","اختاري باقتك")}</a>
-      ${waNum ? `<a class="btn lg b-ghost" href="${wa()}" target="_blank" rel="noopener">${ico("wa")} تواصل واتساب</a>` : ""}
+      ${contactBtn("b-ghost")}
     </div>
     <div class="foot-cols">
-      <div><b>الصفحة</b>${[["about",g("عن المدرب","عن المدربة")],["transformations","النتائج","results"],["packages","الباقات"],["steps","كيف يشتغل","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
-      <div><b>تواصل</b>${waNum ? `<a href="${wa()}" target="_blank" rel="noopener">واتساب</a>` : ""}${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}</div>
+      <div><b>الصفحة</b>${[["about",cg("عن المدرب","عن المدربة")],["transformations","النتائج","results"],["packages","الباقات"],["steps","كيف يشتغل","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
+      <div><b>تواصل</b>${waNum ? `<a href="${wa()}" target="_blank" rel="noopener">واتساب</a>` : altUrl ? `<a href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : ""}${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}</div>
       ${legal.length ? `<div><b>معلومات</b>${legal.map(([k,l])=>`<a href="${safeUrl(C.links[k])}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
     </div>
     <div class="foot">
@@ -900,7 +907,7 @@ document.getElementById("app").innerHTML = `
   </div><div class="wordmark" aria-hidden="true">${esc(C.name)}</div>
   <svg class="wm" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><text x="600" y="200" text-anchor="middle">${esc(shortName)}</text></svg></footer>
   <div class="cta-bar">
-    <a class="btn b-accent" href="${C.packages?.length ? "#packages" : subUrl()}">${g("اشترك الآن","اشتركي الآن")}</a>
+    <a class="btn b-accent" href="${C.packages?.length ? "#packages" : subUrl()}">${esc(ctaMain)}</a>
     ${waNum ? `<a class="btn b-secondary wa" href="${wa()}" target="_blank" rel="noopener" aria-label="تواصل واتساب">${ico("wa")}</a>` : ""}
   </div>
   ${C.themeSwitcher ? `<div class="switch" role="group" aria-label="الثيم">${[["midnight","ميدنايت"],["volt","فولت"],["sand","ساند"]].map(([k,l])=>`<button data-t="${k}">${l}</button>`).join("")}</div>` : ""}`;
