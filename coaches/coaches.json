@@ -3,143 +3,297 @@
     "slug": "abdulmohsin",
     "source": "https://www.snapchat.com/@mg_healthy",
     "coach": {
-      "theme": "midnight", "accent": "",
+      "theme": "midnight",
+      "accent": "",
       "name": "كوتش عبدالمحسن",
       "title": "لاعب ومدرب لياقة بدنية",
       "city": "الرياض",
       "mode": "تدريب شخصي عبر واتساب",
-      "headline": ["اتمرن لصحتك", "ولنفسيتك قبل شكلك."],
+      "headline": [
+        "اتمرن لصحتك",
+        "ولنفسيتك قبل شكلك."
+      ],
       "intro": "أساعدك تبدأ الرياضة وتستمر فيها، بتدريب شخصي ومتابعة عبر واتساب.",
-      "rotate": [], "modes": [],
-      "badges": ["تدريب شخصي", "متابعة عبر واتساب", "الرياض"],
+      "rotate": [],
+      "modes": [],
+      "badges": [
+        "تدريب شخصي",
+        "متابعة عبر واتساب",
+        "الرياض"
+      ],
       "photo": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvWUlyTVNhVVVSamF3OTFhYnhHQXdyP2JvPUVnMGFBQm9BTWdFRVNBSlFHV0FCJnVjPTI1._RS0,90_FMjpeg",
       "whatsapp": "966581019014",
       "whatsappMessage": "السلام عليكم كابتن عبدالمحسن، أبي أستفسر عن التدريب الشخصي",
       "about": "لاعب ومدرب لياقة بدنية في الرياض. أساعدك تمارس الرياضة وتلتزم فيها، لأن التمرين لصحتك ونفسيتك قبل أي شي.",
-      "specialties": ["لياقة بدنية", "تدريب شخصي", "متابعة عبر واتساب"],
+      "specialties": [
+        "لياقة بدنية",
+        "تدريب شخصي",
+        "متابعة عبر واتساب"
+      ],
       "certifications": [],
       "packages": [
-        { "name": "التدريب الشخصي", "months": 1, "price": null, "featured": true,
-          "features": ["برنامج تمارين حسب هدفك", "متابعة عبر واتساب", "تعديل البرنامج مع تقدّمك"] }
+        {
+          "name": "التدريب الشخصي",
+          "months": 1,
+          "price": null,
+          "featured": true,
+          "features": [
+            "برنامج تمارين حسب هدفك",
+            "متابعة عبر واتساب",
+            "تعديل البرنامج مع تقدّمك"
+          ]
+        }
       ],
-      "social": { "snapchat": "https://www.snapchat.com/@mg_healthy" }
+      "social": {
+        "snapchat": "https://www.snapchat.com/@mg_healthy"
+      }
     }
   },
   {
     "slug": "coach-mona",
     "source": "https://www.snapchat.com/@w_maa0",
     "coach": {
-      "theme": "sand", "accent": "#B5546A",
+      "theme": "sand",
+      "accent": "#B5546A",
       "name": "كوتش منى",
       "title": "صانعة التغيير البدني والغذائي",
       "city": "",
       "mode": "",
-      "headline": ["غيّري جسمك", "بخبرة علمية."],
+      "headline": [
+        "غيّري جسمك",
+        "بخبرة علمية."
+      ],
       "intro": "تدريب مقاومة وكارديو وتحسين قوام، مع متابعة غذائية لرفع كفاءة جسمك.",
-      "rotate": ["بخبرة علمية.", "بتدريب مقاومة.", "بتحسين القوام.", "بمتابعة غذائية."],
+      "rotate": [
+        "بخبرة علمية.",
+        "بتدريب مقاومة.",
+        "بتحسين القوام.",
+        "بمتابعة غذائية."
+      ],
       "modes": [],
-      "badges": ["تدريب مقاومة", "كارديو", "متابعة غذائية"],
+      "badges": [
+        "تدريب مقاومة",
+        "كارديو",
+        "متابعة غذائية"
+      ],
       "photo": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvNlphWGRZSXlqRWVBYjlqUGh6QVJGP2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,90_FMjpeg",
       "whatsapp": "966557830730",
       "whatsappMessage": "السلام عليكم كوتش منى، أبي أستفسر عن التدريب",
       "about": "صانعة التغيير البدني والغذائي. أدرّب على المقاومة والكارديو وتحسين القوام، وأعتمد على خبرة علمية لرفع كفاءة جسمك الحيوية.",
-      "specialties": ["تدريب مقاومة", "كارديو", "تحسين القوام", "متابعة غذائية"],
+      "specialties": [
+        "تدريب مقاومة",
+        "كارديو",
+        "تحسين القوام",
+        "متابعة غذائية"
+      ],
       "certifications": [],
       "packages": [
-        { "name": "برنامج التغيير البدني والغذائي", "months": 1, "price": null, "featured": true,
-          "features": ["تدريب مقاومة وكارديو", "خطة لتحسين القوام", "متابعة غذائية"] }
+        {
+          "name": "برنامج التغيير البدني والغذائي",
+          "months": 1,
+          "price": null,
+          "featured": true,
+          "features": [
+            "تدريب مقاومة وكارديو",
+            "خطة لتحسين القوام",
+            "متابعة غذائية"
+          ]
+        }
       ],
-      "social": { "snapchat": "https://www.snapchat.com/@w_maa0" }
+      "social": {
+        "snapchat": "https://www.snapchat.com/@w_maa0"
+      }
     }
   },
   {
     "slug": "titan-coach",
     "source": "https://www.snapchat.com/@c.ms22",
     "coach": {
-      "theme": "volt", "accent": "",
+      "theme": "volt",
+      "accent": "",
       "name": "TITAN COACH",
       "title": "مدرب كمال أجسام معتمد",
       "city": "",
       "mode": "تدريب شخصي",
-      "headline": ["ابنِ جسمك", "مع حكم كمال أجسام معتمد."],
+      "headline": [
+        "ابنِ جسمك",
+        "مع حكم كمال أجسام معتمد."
+      ],
       "intro": "تدريب شخصي مع مدرب معتمد من الاتحاد السعودي، ومدرب شخصي معتمد من الاتحاد الدولي لكمال الأجسام IFBB.",
-      "rotate": [], "modes": [],
-      "badges": ["حكم كمال أجسام", "معتمد من الاتحاد السعودي", "IFBB"],
+      "rotate": [],
+      "modes": [],
+      "badges": [
+        "حكم كمال أجسام",
+        "معتمد من الاتحاد السعودي",
+        "IFBB"
+      ],
       "photo": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvUG11aE5iem5KV3ZCMmltSENaZjVFP2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,90_FMjpeg",
       "whatsapp": "966504473735",
       "whatsappMessage": "السلام عليكم كابتن، أبي أستفسر عن التدريب الشخصي",
       "about": "حكم كمال أجسام معتمد، ومدرب معتمد من الاتحاد السعودي، ومدرب شخصي معتمد من الاتحاد الدولي لكمال الأجسام IFBB.",
-      "specialties": ["كمال أجسام", "تدريب شخصي"],
+      "specialties": [
+        "كمال أجسام",
+        "تدريب شخصي"
+      ],
       "certifications": [
-        { "name": "حكم كمال أجسام معتمد", "org": "" },
-        { "name": "مدرب معتمد", "org": "الاتحاد السعودي" },
-        { "name": "مدرب شخصي معتمد", "org": "الاتحاد الدولي لكمال الأجسام IFBB" }
+        {
+          "name": "حكم كمال أجسام معتمد",
+          "org": ""
+        },
+        {
+          "name": "مدرب معتمد",
+          "org": "الاتحاد السعودي"
+        },
+        {
+          "name": "مدرب شخصي معتمد",
+          "org": "الاتحاد الدولي لكمال الأجسام IFBB"
+        }
       ],
       "packages": [
-        { "name": "التدريب الشخصي", "months": 1, "price": null, "featured": true,
-          "features": ["برنامج تمارين حسب هدفك", "متابعة مع مدرب معتمد", "تواصل عبر واتساب"] }
+        {
+          "name": "التدريب الشخصي",
+          "months": 1,
+          "price": null,
+          "featured": true,
+          "features": [
+            "برنامج تمارين حسب هدفك",
+            "متابعة مع مدرب معتمد",
+            "تواصل عبر واتساب"
+          ]
+        }
       ],
-      "social": { "snapchat": "https://www.snapchat.com/@c.ms22" }
+      "social": {
+        "snapchat": "https://www.snapchat.com/@c.ms22"
+      }
     }
   },
   {
     "slug": "coach-ebtesam",
     "source": "https://www.snapchat.com/@c.ebtesam",
     "coach": {
-      "theme": "midnight", "accent": "#FF6FA8",
+      "theme": "sand",
+      "accent": "#2E7D74",
       "name": "كوتش ابتسام العمري",
       "title": "خبيرة تأهيل التغذية والرياضة",
       "city": "جدة",
       "mode": "نادي نقطة تغير للسيدات",
-      "headline": ["صحتك ولياقتك", "بخطة تأهيل تناسبك."],
+      "headline": [
+        "صحتك ولياقتك",
+        "بخطة تأهيل تناسبك."
+      ],
       "intro": "خبيرة في تأهيل التغذية والرياضة، في نادي نقطة تغير للسيدات بجدة.",
-      "rotate": [], "modes": [],
-      "badges": ["تأهيل تغذية", "تأهيل رياضي", "للسيدات"],
+      "rotate": [
+        "بخطة تأهيل تناسبك.",
+        "بتغذية مدروسة.",
+        "بتمارين تأهيل."
+      ],
+      "modes": [],
+      "badges": [
+        "تأهيل تغذية",
+        "تأهيل رياضي",
+        "للسيدات"
+      ],
       "photo": "",
       "whatsapp": "966544686678",
       "whatsappMessage": "السلام عليكم كوتش ابتسام، أبي أستفسر عن التدريب",
       "about": "خبيرة في تأهيل التغذية والرياضة بشكل عام، وأدرّب في نادي نقطة تغير للسيدات بجدة.",
-      "specialties": ["تأهيل تغذية", "تأهيل رياضي", "تدريب سيدات"],
+      "specialties": [
+        "تأهيل تغذية",
+        "تأهيل رياضي",
+        "تدريب سيدات"
+      ],
       "certifications": [],
       "packages": [
-        { "name": "برنامج التأهيل", "months": 1, "price": null, "featured": true,
-          "features": ["خطة تغذية", "تمارين تأهيل", "متابعة"] }
+        {
+          "name": "برنامج التأهيل",
+          "months": 1,
+          "price": null,
+          "featured": true,
+          "features": [
+            "خطة تغذية",
+            "تمارين تأهيل",
+            "متابعة"
+          ]
+        }
       ],
-      "social": { "snapchat": "https://www.snapchat.com/@c.ebtesam" }
+      "social": {
+        "snapchat": "https://www.snapchat.com/@c.ebtesam"
+      }
     }
   },
   {
     "slug": "mohammed-almudhiani",
     "source": "https://www.snapchat.com/@mfmk16",
     "coach": {
-      "theme": "sand", "accent": "",
+      "theme": "sand",
+      "accent": "",
       "name": "محمد المضياني",
       "title": "مدرب معتمد في التنمية البشرية والأسرية",
       "city": "الرياض والخرج",
       "mode": "",
-      "headline": ["طوّر نفسك وأسرتك", "ابدأ الآن."],
+      "headline": [
+        "طوّر نفسك وأسرتك",
+        "ابدأ الآن."
+      ],
       "intro": "مدرب معتمد في التنمية البشرية والأسرية، مهتم بتطوير مهارات الإلقاء والقيادة.",
-      "rotate": ["بمهارات الإلقاء.", "بمهارات القيادة.", "بالتنمية الأسرية.", "ابدأ الآن."],
+      "rotate": [
+        "بمهارات الإلقاء.",
+        "بمهارات القيادة.",
+        "بالتنمية الأسرية.",
+        "ابدأ الآن."
+      ],
       "modes": [],
-      "badges": ["مدرب معتمد", "الإلقاء والقيادة", "التنمية الأسرية"],
+      "badges": [
+        "مدرب معتمد",
+        "الإلقاء والقيادة",
+        "التنمية الأسرية"
+      ],
       "photo": "https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvUFRnOTRsaU1qNE90Yk91ZGxsT1R6P2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,90_FMjpeg",
       "whatsapp": "966553800590",
       "whatsappMessage": "السلام عليكم أستاذ محمد، أبي أستفسر عن التدريب",
       "about": "مدرب معتمد في التنمية البشرية والأسرية في الرياض والخرج، ومهتم بتطوير مهارات الإلقاء والقيادة.",
-      "specialties": ["التنمية البشرية", "التنمية الأسرية", "مهارات الإلقاء", "القيادة"],
+      "specialties": [
+        "التنمية البشرية",
+        "التنمية الأسرية",
+        "مهارات الإلقاء",
+        "القيادة"
+      ],
       "certifications": [],
       "packages": [
-        { "name": "التدريب الفردي", "months": 1, "price": null, "featured": true,
-          "features": ["تطوير مهارات الإلقاء", "تطوير مهارات القيادة", "التنمية الأسرية"] }
+        {
+          "name": "التدريب الفردي",
+          "months": 1,
+          "price": null,
+          "featured": true,
+          "features": [
+            "تطوير مهارات الإلقاء",
+            "تطوير مهارات القيادة",
+            "التنمية الأسرية"
+          ]
+        }
       ],
       "steps": [
-        { "t": "راسلني واتساب", "d": "قل لي وش تبي تطوّر." },
-        { "t": "نحدد الهدف", "d": "نتفق على المهارة والخطة اللي تناسبك." },
-        { "t": "نبدأ التدريب", "d": "جلسات عملية على المهارة اللي اخترتها." },
-        { "t": "متابعة", "d": "نراجع تقدّمك ونكمل للخطوة الجاية." }
+        {
+          "t": "راسلني واتساب",
+          "d": "قل لي وش تبي تطوّر."
+        },
+        {
+          "t": "نحدد الهدف",
+          "d": "نتفق على المهارة والخطة اللي تناسبك."
+        },
+        {
+          "t": "نبدأ التدريب",
+          "d": "جلسات عملية على المهارة اللي اخترتها."
+        },
+        {
+          "t": "متابعة",
+          "d": "نراجع تقدّمك ونكمل للخطوة الجاية."
+        }
       ],
       "footNote": "",
-      "social": { "snapchat": "https://www.snapchat.com/@mfmk16" }
+      "social": {
+        "snapchat": "https://www.snapchat.com/@mfmk16"
+      }
     }
   }
 ]
