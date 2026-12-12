@@ -27,6 +27,8 @@ const COACH = {
   title: "مدرب لياقة وتغذية",
   gender: "",                   // "f" = مدربة تخاطب سيدات: تتأنّث الأزرار والعبارات. فاضي = مذكّر
   coachGender: "",              // "f" = مدربة جمهورها مختلط: "عن المدربة" مؤنث والخطاب للزائر مذكّر. فاضي = يتبع gender
+  aboutLabel: "",               // نص رابط "عن المدرب" في القائمة والتذييل، مثل "نبذة". فاضي = حسب coachGender
+  country: "",                  // رمز الدولة للبيانات المنظمة (SA، AE، JO). فاضي = SA
   city: "الرياض",
   mode: "أونلاين وحضوري",
   headline: ["جسمك الجديد يبدأ", "بخطة مكتوبة لك أنت."],   // سطران: قوي ثم خافت
@@ -708,7 +710,7 @@ const wa = msg => waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg 
 const subUrl = pkg => safeUrl(C.subscribeUrl) || wa(pkg ? `السلام عليكم كابتن، أبي أشترك في باقة ${pkg}` : "السلام عليكم كابتن، أبي أشترك");
 const cg = (m, f) => (C.coachGender || C.gender) === "f" ? f : m;
 const altUrl = safeUrl(C.contactUrl);
-const contactHref = msg => waNum ? wa(msg) : (altUrl || "#");
+const contactHref = msg => waNum ? wa(msg) : (altUrl || "#how");
 const contactBtn = (cls, waCls = "") => waNum ? `<a class="btn lg ${cls}${waCls}" href="${wa()}" target="_blank" rel="noopener">${ico("wa")} تواصل واتساب</a>`
   : altUrl ? `<a class="btn lg ${cls}" href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : "";
 const reach = waNum ? g("راسلني واتساب", "راسليني واتساب") : g("تواصل معي", "تواصلي معي");
@@ -846,7 +848,7 @@ const S = {
         ${hasPrice(p) ? `<div class="price"><b class="num">${fmt(p.price)}</b><span class="muted">${esc(C.currency)}</span></div>
         <div class="price-sub">${per} · ${C.vatIncluded ? "شامل الضريبة" : "+ ضريبة ١٥٪"}</div>` : `<div class="price"><b class="ask">السعر عند التواصل</b></div><div class="price-sub">${p.note ? esc(p.note) : (waNum ? g("اسأل عن التفاصيل على واتساب","اسألي عن التفاصيل على واتساب") : g("اسأل عن التفاصيل","اسألي عن التفاصيل"))}</div>`}
         <ul class="feats">${(p.features||[]).map(f=>`<li>${ico("check")}<span>${esc(f)}</span></li>`).join("")}</ul>
-        <a class="btn block md ${p.featured?"b-accent":"b-primary"}" href="${hasPrice(p) ? subUrl(p.name) : contactHref(`السلام عليكم، أبي أستفسر عن ${p.name}`)}" target="_blank" rel="noopener">${hasPrice(p) ? g("اشترك في","اشتركي في") : g("اسأل عن","اسألي عن")} ${esc(p.name)}</a>
+        <a class="btn block md ${p.featured?"b-accent":"b-primary"}" href="${hasPrice(p) ? subUrl(p.name) : contactHref(`السلام عليكم، أبي أستفسر عن ${p.name}`)}"${(hasPrice(p) ? subUrl(p.name) : contactHref("")).startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${hasPrice(p) ? g("اشترك في","اشتركي في") : g("اسأل عن","اسألي عن")} ${esc(p.name)}</a>
       </div>`;
       return p.featured ? `<div class="pkg-frame" style="display:flex;flex-direction:column">${card}</div>` : card;
     }).join("")}</div>
@@ -880,7 +882,7 @@ document.getElementById("app").innerHTML = `
   ${C.offer?.label ? `<div class="topbar"><span>${esc(C.offer.label)}</span>${C.offer.endsAt ? `<span class="cd num" data-end="${esc(C.offer.endsAt)}">--d --:--:--</span>` : ""}<a href="${C.packages?.length ? "#packages" : subUrl()}">${g("شوف","شوفي")} الباقات ‹</a></div>` : ""}
   <header class="top"><div class="wrap">
     <a class="brand" href="#top"><span class="av">${esc(initial)}</span><span>${esc(C.name)}</span></a>
-    <nav class="nav">${C.sections.includes("about")?`<a href="#about">${cg("عن المدرب","عن المدربة")}</a>`:""}${C.sections.includes("transformations")?`<a href="#results">النتائج</a>`:""}${C.sections.includes("packages")?`<a href="#packages">الباقات</a>`:""}${C.sections.includes("faq")?`<a href="#faq">الأسئلة</a>`:""}</nav>
+    <nav class="nav">${C.sections.includes("about")?`<a href="#about">${(C.aboutLabel || cg("عن المدرب","عن المدربة"))}</a>`:""}${C.sections.includes("transformations")?`<a href="#results">النتائج</a>`:""}${C.sections.includes("packages")?`<a href="#packages">الباقات</a>`:""}${C.sections.includes("faq")?`<a href="#faq">الأسئلة</a>`:""}</nav>
     <a class="btn sm b-primary" href="${C.packages?.length ? "#packages" : subUrl()}">${esc(C.ctaShort || g("اشترك","اشتركي"))}</a>
   </div></header>
   <main class="wrap">${(C.sections||[]).map(k => S[k] ? S[k]() : "").join("")}</main>
@@ -891,7 +893,7 @@ document.getElementById("app").innerHTML = `
       ${contactBtn("b-ghost")}
     </div>
     <div class="foot-cols">
-      <div><b>الصفحة</b>${[["about",cg("عن المدرب","عن المدربة")],["transformations","النتائج","results"],["packages","الباقات"],["steps",C.stepsTitle || "كيف يشتغل","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
+      <div><b>الصفحة</b>${[["about",(C.aboutLabel || cg("عن المدرب","عن المدربة"))],["transformations","النتائج","results"],["packages","الباقات"],["steps",C.stepsTitle || "كيف يشتغل","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
       <div><b>تواصل</b>${waNum ? `<a href="${wa()}" target="_blank" rel="noopener">واتساب</a>` : altUrl && !socials.some(([,u]) => safeUrl(u) === altUrl) ? `<a href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : ""}${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}</div>
       ${legal.length ? `<div><b>معلومات</b>${legal.map(([k,l])=>`<a href="${safeUrl(C.links[k])}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
     </div>
@@ -993,7 +995,7 @@ document.querySelector('meta[name="description"]').content = desc;
 const ld = document.createElement("script"); ld.type = "application/ld+json";
 ld.textContent = JSON.stringify({
   "@context": "https://schema.org", "@type": "Person", name: C.name, jobTitle: C.title, description: desc,
-  image: C.photo || undefined, address: C.city ? {"@type": "PostalAddress", addressLocality: C.city, addressCountry: "SA"} : undefined,
+  image: C.photo || undefined, address: C.city ? {"@type": "PostalAddress", addressLocality: C.city, addressCountry: C.country || "SA"} : undefined,
   makesOffer: (C.packages||[]).map(p => hasPrice(p) ? {"@type": "Offer", name: p.name, price: p.price, priceCurrency: "SAR"} : {"@type": "Offer", name: p.name})
 });
 document.head.appendChild(ld);
