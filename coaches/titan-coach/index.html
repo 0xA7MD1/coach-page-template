@@ -729,7 +729,7 @@ const contactBtn = (cls, waCls = "") => waNum ? `<a class="btn lg ${cls}${waCls}
   : altUrl ? `<a class="btn lg ${cls}" href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : "";
 const reach = waNum ? g("راسلني واتساب", "راسليني واتساب") : g("تواصل معي", "تواصلي معي");
 const ctaMain = C.ctaText || g("اشترك الآن","اشتركي الآن");
-const initial = (C.name||"م").replace(/^(كابتن|الكابتن|المدرب|المدربة|coach)\s+/i,"").trim().charAt(0);
+const initial = (C.name||"م").replace(/^(كابتن|الكابتن|المدرب|المدربة|د\.|coach)\s*/i,"").trim().charAt(0);
 
 /* رسومات بديلة لما ما فيه صور (المعاينة لا تحمّل صوراً خارجية) */
 const figure = (belly, tone) => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -740,7 +740,8 @@ const heroArt = () => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid 
   <circle cx="200" cy="200" r="150" opacity=".07"/><circle cx="200" cy="200" r="100" opacity=".07"/>
   <circle cx="200" cy="165" r="50" opacity=".88"/>
   <path d="M95 500 C100 330 140 262 200 248 C260 262 300 330 305 500Z" opacity=".88"/>
-  <g opacity=".95"><rect x="40" y="300" width="320" height="14" rx="7"/><rect x="52" y="270" width="26" height="74" rx="8"/><rect x="322" y="270" width="26" height="74" rx="8"/><rect x="24" y="282" width="20" height="50" rx="7"/><rect x="356" y="282" width="20" height="50" rx="7"/></g></svg>`;
+  ${C.art === "coach" ? `<g opacity=".95"><rect x="250" y="60" width="120" height="78" rx="22"/><path d="M276 132 L262 168 L306 136Z"/></g><g fill="var(--bg, #fff)" opacity=".9"><circle cx="284" cy="99" r="8"/><circle cx="310" cy="99" r="8"/><circle cx="336" cy="99" r="8"/></g>`
+    : `<g opacity=".95"><rect x="40" y="300" width="320" height="14" rx="7"/><rect x="52" y="270" width="26" height="74" rx="8"/><rect x="322" y="270" width="26" height="74" rx="8"/><rect x="24" y="282" width="20" height="50" rx="7"/><rect x="356" y="282" width="20" height="50" rx="7"/></g>`}</svg>`;
 const floaters = () => {
   const bgs = ["linear-gradient(160deg,#2B3A67,#0B1A5C)","linear-gradient(160deg,#1E6B52,#0F2A1A)","linear-gradient(160deg,#6E3A5E,#F06B8A)",
                "linear-gradient(160deg,#3A3B40,#1C1D20)","linear-gradient(160deg,#5B6BD6,#1A0F18)","linear-gradient(160deg,#8A5A2B,#2F3035)"];
@@ -779,7 +780,7 @@ const swashW = t => {
 };
 const swash = t => swashW(t).join(" ");
 const words = (t, start = 0) => swashW(t).map((x, j) => `<span class="w" style="--i:${start + j}">${x}</span>`).join(" ");
-const shortName = (C.name||"").replace(/^(كابتن|الكابتن|المدرب|المدربة|coach)\s+/i,"").trim() || C.name || "";
+const shortName = (C.name||"").replace(/^(كابتن|الكابتن|المدرب|المدربة|د\.|coach)\s*/i,"").trim() || C.name || "";
 const media = (url, fallback, alt) => safeUrl(url) ? `<img src="${safeUrl(url)}" alt="${esc(alt)}" loading="lazy">` : fallback;
 
 /* الأقسام */
@@ -908,7 +909,7 @@ document.getElementById("app").innerHTML = `
     </div>
     <div class="foot-cols">
       <div><b>الصفحة</b>${[["about",(C.aboutLabel || cg("عن المدرب","عن المدربة"))],["transformations","النتائج","results"],["packages","الباقات"],["steps",C.stepsTitle || "كيف يشتغل","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
-      <div><b>تواصل</b>${waNum ? `<a href="${wa()}" target="_blank" rel="noopener">واتساب</a>` : altUrl && !socials.some(([,u]) => safeUrl(u) === altUrl) ? `<a href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : ""}${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}</div>
+      ${waNum || altUrl || socials.length ? `<div><b>تواصل</b>${waNum ? `<a href="${wa()}" target="_blank" rel="noopener">واتساب</a>` : altUrl && !socials.some(([,u]) => safeUrl(u) === altUrl) ? `<a href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : ""}${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}</div>` : ""}
       ${legal.length ? `<div><b>معلومات</b>${legal.map(([k,l])=>`<a href="${safeUrl(C.links[k])}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
     </div>
     <div class="foot">
