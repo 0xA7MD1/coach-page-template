@@ -960,7 +960,7 @@ body.has-focus[data-theme="sand"] #about .card:first-child .chips{display:none}
 .vxw{display:grid;gap:4px;padding-block:var(--space-6);overflow:hidden}
 .vxw-row{text-align:center;translate:calc((1 - var(--f,0)) * var(--d,1) * 110px) 0}
 .vxw-t{position:relative;display:inline-block;font:900 clamp(40px,8.5vw,120px)/1.2 var(--font-display);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3);transform:skewX(-8deg)}
-.vxw-t::after{content:attr(data-t);position:absolute;inset:0;color:var(--accent);-webkit-text-stroke:0;clip-path:inset(-10% 0 -10% calc((1 - var(--f,0)) * 100%))}
+.vxw-t::after{content:attr(data-t);position:absolute;inset:0;color:var(--accent);-webkit-text-stroke:0;clip-path:inset(-60% 0 -60% calc((1 - var(--f,0)) * 100%))}
 .vxw-row:nth-child(even) .vxw-t::after{color:#fff}
 @media(prefers-reduced-motion:reduce){
   [data-theme="sand"] .sxf-list li,[data-theme="sand"] #how .step,[data-theme="sand"] #faq details,[data-theme="volt"] main>section,.vxp{opacity:1!important;transform:none!important;translate:none!important}
@@ -1082,7 +1082,7 @@ const extras = () => {
     <ol class="sxf-list">${sp.slice(0, 8).map((x, i) => `<li style="--i:${i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><b>${esc(x)}</b>${ico("arrow", "flip")}</li>`).join("")}</ol></section>`;
   if (bd.length >= 2) h += `<section class="vx-power"><h2 class="display h1">${g("وش تاخذ معي","وش تاخذين معي")}</h2>
     <div class="vxp-grid">${bd.map((b, i) => `<div class="vxp" style="--i:${i}"><span class="vxp-n" aria-hidden="true">0${i + 1}</span><span class="vxp-ico">${ico(["check","users","award"][i % 3])}</span><b>${esc(b)}</b></div>`).join("")}</div></section>`;
-  if (sp.length >= 2) h += `<section class="vx-words" aria-label="التخصصات"><div class="vxw">${sp.slice(0, 6).map((x, i) => `<div class="vxw-row" style="--d:${i % 2 ? -1 : 1}"><span class="vxw-t" data-t="${esc(x)}">${esc(x)}</span></div>`).join("")}</div></section>`;
+  if (sp.length >= 2) h += `<section class="vx-words" aria-label="التخصصات: ${esc(sp.slice(0, 6).join("، "))}"><div class="vxw" aria-hidden="true">${sp.slice(0, 6).map((x, i) => `<div class="vxw-row" style="--d:${i % 2 ? -1 : 1}"><span class="vxw-t" data-t="${esc(x)}">${esc(x)}</span></div>`).join("")}</div></section>`;
   return h;
 };
 
