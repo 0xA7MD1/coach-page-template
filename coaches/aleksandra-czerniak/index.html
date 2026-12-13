@@ -139,6 +139,8 @@ const COACH = {
     "snapchat": "",
     "youtube": ""
   },
+  "heroStyle": "photo",
+  "photoSmall": true,
   "notice": "نموذج صفحة مقترح لـ ألكسندرا تشيرنياك · غير رسمي"
 };
 </script>
@@ -575,6 +577,16 @@ body.hero-photo .hm-sub{color:#D6D7DC;font-size:15px}
   body.hero-photo .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:var(--space-16);padding:var(--space-16) 0 var(--space-20)}
   body.hero-photo .hero-media{order:0;aspect-ratio:4/5}
   body.hero-photo .headline{font-size:clamp(44px,5vw,76px)}
+}
+/* صورة صغيرة الدقة: مربعة وبحجم قريب من حجمها الأصلي */
+body.hero-photo.photo-sm .hero-media{width:min(100%,340px);aspect-ratio:1/1;justify-self:start}
+body.hero-photo.photo-sm .hm-cap{padding:16px 18px;gap:4px}
+body.hero-photo.photo-sm .hm-name{font-size:24px}
+body.hero-photo.photo-sm .hm-label{font-size:12px}
+body.hero-photo.photo-sm .hm-sub{font-size:13px}
+@media(min-width:900px){
+  body.hero-photo.photo-sm .hero{grid-template-columns:minmax(0,1fr) 340px}
+  body.hero-photo.photo-sm .hero-media{width:340px;aspect-ratio:1/1}
 }
 /* ===== midnight v2: بدون ظلال، حركة دخول وتمرير، وترتيب أوضح ===== */
 .mq{display:none}
@@ -1074,6 +1086,7 @@ const nb = document.querySelector(".notice");
 if (nb) { document.body.classList.add("has-notice"); const nh = () => document.body.style.setProperty("--notice-h", nb.offsetHeight + "px"); nh(); addEventListener("resize", nh); }
 if (/^#[0-9a-f]{3,8}$/i.test(C.accent||"")) { document.body.style.setProperty("--accent", C.accent); document.body.classList.add("custom-accent"); }
 if (C.heroStyle === "photo") document.body.classList.add("hero-photo");
+if (C.heroStyle === "photo" && C.photoSmall) document.body.classList.add("photo-sm");
 document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t)));
 
 /* سلايدر قبل/بعد */

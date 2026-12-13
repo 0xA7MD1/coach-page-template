@@ -2689,7 +2689,9 @@
       ],
       "social": {
         "instagram": "https://www.instagram.com/whyaa_7/"
-      }
+      },
+      "heroStyle": "photo",
+      "photoSmall": true
     }
   },
   {
@@ -2986,7 +2988,9 @@
       "social": {
         "instagram": "https://www.instagram.com/alsuwailem.pt/",
         "snapchat": "https://www.snapchat.com/add/alsuwailem.pt"
-      }
+      },
+      "heroStyle": "photo",
+      "photoSmall": true
     }
   },
   {
@@ -3088,7 +3092,9 @@
       ],
       "social": {
         "instagram": "https://www.instagram.com/bwtubayekh/"
-      }
+      },
+      "heroStyle": "photo",
+      "photoSmall": true
     }
   },
   {
@@ -3190,7 +3196,9 @@
       ],
       "social": {
         "instagram": "https://www.instagram.com/a.elmarri/"
-      }
+      },
+      "heroStyle": "photo",
+      "photoSmall": true
     }
   },
   {
@@ -3666,7 +3674,9 @@
       ],
       "social": {
         "instagram": "https://www.instagram.com/bohdandrobot/"
-      }
+      },
+      "heroStyle": "photo",
+      "photoSmall": true
     }
   },
   {
@@ -3770,7 +3780,9 @@
       ],
       "social": {
         "instagram": "https://www.instagram.com/alex_ona_movement/"
-      }
+      },
+      "heroStyle": "photo",
+      "photoSmall": true
     }
   },
   {
