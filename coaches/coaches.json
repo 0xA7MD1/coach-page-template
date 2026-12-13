@@ -7557,7 +7557,6 @@
           "name": "برنامج التوازن الهرموني",
           "months": 1,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": true,
           "features": [
             "خطة تغذية",
@@ -7568,7 +7567,6 @@
           "name": "برنامج تحسين اللياقة",
           "months": 1,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": false,
           "features": [
             "برنامج تمرين",
@@ -7579,7 +7577,6 @@
           "name": "برنامج خسارة الدهون",
           "months": 1,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": false,
           "features": [
             "خطة تغذية",
@@ -7715,7 +7712,6 @@
           "name": "تدريب شخصي في الدوحة",
           "months": 1,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": true,
           "features": [
             "جلسات مع مارتا",
@@ -7727,7 +7723,6 @@
           "name": "تدريب أونلاين",
           "months": 1,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": false,
           "features": [
             "برنامج تمرين أونلاين",
@@ -7738,7 +7733,6 @@
           "name": "تغذية",
           "months": 1,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": false,
           "features": [
             "تحسين الأكل والعادات",
@@ -7843,7 +7837,6 @@
           "name": "تدريب شخصي أونلاين",
           "months": 1,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": true,
           "features": [
             "برنامج تمرين",
@@ -7854,7 +7847,6 @@
           "name": "تدريب شخصي لمدة شهرين",
           "months": 2,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": false,
           "features": [
             "برنامج تمرين",
@@ -7865,7 +7857,6 @@
           "name": "كورس تمارين وبرامج غذائية",
           "months": 1,
           "price": null,
-          "note": "السعر عند التواصل",
           "featured": false,
           "features": [
             "تمارين",
