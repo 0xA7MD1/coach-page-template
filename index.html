@@ -1185,14 +1185,14 @@ const S = {
 
   packages: () => C.packages?.length ? `<section id="packages">
     <span class="eb">${ico("gem")}الباقات</span><h2 class="display h1">${C.packages.some(hasPrice) ? "الباقات والأسعار" : "الباقات"}</h2>
-    <p class="lead">${C.packages.some(hasPrice) ? `الأسعار بالريال ${C.vatIncluded ? "وشاملة ضريبة القيمة المضافة" : "وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : `${reach} وأعطيك التفاصيل والسعر المناسب لهدفك.`}</p>
+    <p class="lead">${C.packages.some(hasPrice) ? `الأسعار بالريال${C.vatIncluded == null ? "" : C.vatIncluded ? " وشاملة ضريبة القيمة المضافة" : " وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : `${reach} وأعطيك التفاصيل والسعر المناسب لهدفك.`}</p>
     <div class="pk${C.packages.length === 1 ? " solo" : ""}">${C.packages.map(p => {
       const per = !hasPrice(p) ? "" : p.months > 1 ? `يعادل <span class="num">${fmt(Math.round(p.price/p.months))}</span> ${esc(C.currency)} بالشهر` : "يتجدد شهرياً بطلبك";
       const card = `<div class="card pkg ${p.featured?"feat":""}">
         ${p.featured && C.packages.length > 1 ? `<span class="pop">الأكثر طلباً</span>` : ""}
         <h3>${esc(p.name)}</h3>
         ${hasPrice(p) ? `<div class="price"><b class="num">${fmt(p.price)}</b><span class="muted">${esc(C.currency)}</span></div>
-        <div class="price-sub">${per} · ${C.vatIncluded ? "شامل الضريبة" : "+ ضريبة ١٥٪"}</div>` : `<div class="price"><b class="ask">السعر عند التواصل</b></div><div class="price-sub">${p.note ? esc(p.note) : (waNum ? g("اسأل عن التفاصيل على واتساب","اسألي عن التفاصيل على واتساب") : g("اسأل عن التفاصيل","اسألي عن التفاصيل"))}</div>`}
+        <div class="price-sub">${per}${C.vatIncluded == null ? "" : C.vatIncluded ? " · شامل الضريبة" : " · + ضريبة ١٥٪"}</div>` : `<div class="price"><b class="ask">السعر عند التواصل</b></div><div class="price-sub">${p.note ? esc(p.note) : (waNum ? g("اسأل عن التفاصيل على واتساب","اسألي عن التفاصيل على واتساب") : g("اسأل عن التفاصيل","اسألي عن التفاصيل"))}</div>`}
         <ul class="feats">${(p.features||[]).map(f=>`<li>${ico("check")}<span>${esc(f)}</span></li>`).join("")}</ul>
         <a class="btn block md ${p.featured?"b-accent":"b-primary"}" href="${hasPrice(p) ? subUrl(p.name) : contactHref(`السلام عليكم، أبي أستفسر عن ${p.name}`)}"${(hasPrice(p) ? subUrl(p.name) : contactHref("")).startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${hasPrice(p) ? g("اشترك في","اشتركي في") : g("اسأل عن","اسألي عن")} ${esc(p.name)}</a>
       </div>`;
