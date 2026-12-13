@@ -1207,9 +1207,9 @@ const S = {
 
   packages: () => C.packages?.length ? `<section id="packages">
     <span class="eb">${ico("gem")}الباقات</span><h2 class="display h1">${C.packages.some(hasPrice) ? "الباقات والأسعار" : "الباقات"}</h2>
-    <p class="lead">${C.packages.some(hasPrice) ? `الأسعار بالريال${C.vatIncluded == null ? "" : C.vatIncluded ? " وشاملة ضريبة القيمة المضافة" : " وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : `${reach} وأعطيك التفاصيل والسعر المناسب لهدفك.`}</p>
+    <p class="lead">${C.packages.some(hasPrice) ? `الأسعار ${C.currencyWord || "بالريال"}${C.vatIncluded == null ? "" : C.vatIncluded ? " وشاملة ضريبة القيمة المضافة" : " وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : `${reach} وأعطيك التفاصيل والسعر المناسب لهدفك.`}</p>
     <div class="pk${C.packages.length === 1 ? " solo" : ""}">${C.packages.map(p => {
-      const per = !hasPrice(p) ? "" : p.months > 1 ? `يعادل <span class="num">${fmt(Math.round(p.price/p.months))}</span> ${esc(C.currency)} بالشهر` : "يتجدد شهرياً بطلبك";
+      const per = !hasPrice(p) ? "" : p.per ? esc(p.per) : p.months > 1 ? `يعادل <span class="num">${fmt(Math.round(p.price/p.months))}</span> ${esc(C.currency)} بالشهر` : "يتجدد شهرياً بطلبك";
       const card = `<div class="card pkg ${p.featured?"feat":""}">
         ${p.featured && C.packages.length > 1 ? `<span class="pop">الأكثر طلباً</span>` : ""}
         <h3>${esc(p.name)}</h3>
@@ -1402,7 +1402,7 @@ const ld = document.createElement("script"); ld.type = "application/ld+json";
 ld.textContent = JSON.stringify({
   "@context": "https://schema.org", "@type": "Person", name: C.name, jobTitle: C.title, description: desc,
   image: C.photo || undefined, address: C.city ? {"@type": "PostalAddress", addressLocality: C.city, addressCountry: C.country || "SA"} : undefined,
-  makesOffer: (C.packages||[]).map(p => hasPrice(p) ? {"@type": "Offer", name: p.name, price: p.price, priceCurrency: "SAR"} : {"@type": "Offer", name: p.name})
+  makesOffer: (C.packages||[]).map(p => hasPrice(p) ? {"@type": "Offer", name: p.name, price: p.price, priceCurrency: C.currencyCode || "SAR"} : {"@type": "Offer", name: p.name})
 });
 document.head.appendChild(ld);
 }
