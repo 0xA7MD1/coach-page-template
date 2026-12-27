@@ -8136,5 +8136,413 @@
         }
       ]
     }
+  },
+  {
+    "slug": "wijdan-alsharif",
+    "source": "http://wafitness.net/",
+    "coach": {
+      "about": "مؤسسة WaFitness، عضوة معتمدة في التدريب الشخصي في السجلين الأوروبي والسعودي لمحترفي اللياقة البدنية، وحاصلة على ماجستير أداء بدني رياضي عالي، مع خبرة تدريب شخصي وإعداد بدني في رياضات مختلفة.",
+      "accent": "#C026D3",
+      "badges": [
+        "مدربة معتمدة",
+        "السجل السعودي للياقة",
+        "ماجستير أداء بدني"
+      ],
+      "certifications": [
+        {
+          "name": "تدريب شخصي معتمد",
+          "org": "السجل الأوروبي لمحترفي اللياقة"
+        },
+        {
+          "name": "تدريب شخصي معتمد",
+          "org": "السجل السعودي لمحترفي اللياقة"
+        },
+        {
+          "name": "ماجستير أداء بدني رياضي عالي",
+          "org": ""
+        }
+      ],
+      "city": "الرياض",
+      "contactLabel": "موقع WaFitness",
+      "contactUrl": "http://wafitness.net/",
+      "country": "SA",
+      "ctaShort": "ابدئي",
+      "ctaText": "اختاري باقتك",
+      "gender": "f",
+      "headline": [
+        "نحت جسمك",
+        "بخطة تناسبك."
+      ],
+      "intro": "باقات رياضية وغذائية عن بعد لنحت الجسم وبناء العضل، مع متابعة عبر واتساب.",
+      "mode": "أونلاين وتدريب شخصي",
+      "modes": [],
+      "name": "كوتش وجدان الشريف",
+      "packages": [
+        {
+          "featured": false,
+          "features": [
+            "برنامج رياضي مفصل عن بعد",
+            "شرح تمارين من المنزل",
+            "متابعة أسبوعية عبر واتساب"
+          ],
+          "months": 1,
+          "name": "الباقة الرياضية لنحت الجسم",
+          "price": 350
+        },
+        {
+          "featured": true,
+          "features": [
+            "برنامج رياضي متكامل",
+            "برنامج غذائي محسوب",
+            "متابعة ثلاث مرات أسبوعيًا"
+          ],
+          "months": 1,
+          "name": "الباقة الرياضية والغذائية",
+          "price": 450
+        },
+        {
+          "featured": false,
+          "features": [
+            "حساب السعرات والبروتين",
+            "وصفات لبناء العضل",
+            "متابعة ثلاث مرات أسبوعيًا"
+          ],
+          "months": 1,
+          "name": "الباقة الغذائية",
+          "price": 200
+        },
+        {
+          "featured": false,
+          "features": [
+            "12 جلسة × 60 دقيقة",
+            "اختبار لياقة",
+            "جدول تمارين وغذاء مفصل"
+          ],
+          "months": 1,
+          "name": "باقة التدريب الشخصي",
+          "per": "12 جلسة",
+          "price": 2400
+        }
+      ],
+      "photo": "",
+      "rotate": [
+        "نحت الجسم.",
+        "تغذية وتمرين.",
+        "متابعة مستمرة.",
+        "ابدئي اليوم."
+      ],
+      "social": {
+        "snapchat": "https://www.snapchat.com/add/wejofit"
+      },
+      "specialties": [
+        "نحت الجسم",
+        "تدريب شخصي",
+        "تغذية رياضية",
+        "إعداد بدني"
+      ],
+      "theme": "sand",
+      "title": "مدربة شخصية معتمدة ومؤسسة WaFitness",
+      "whatsapp": "966559214491",
+      "whatsappMessage": "السلام عليكم كوتش وجدان، أبي أستفسر عن باقات التدريب"
+    }
+  },
+  {
+    "slug": "mona-soomro",
+    "source": "https://oxygenadvantage.com/pages/instructor/mona-soomro",
+    "coach": {
+      "about": "مدربة Oxygen Advantage في الرياض، ومدربة لياقة وICF Certified PCC Life Coach. أدمج تقنيات التنفس في جلسات اللياقة والبيلاتس واليوغا لمساعدة العميلات على إدارة التوتر وتحسين الأداء، وأقدم تدريبًا أونلاين أيضًا.",
+      "accent": "#0F766E",
+      "badges": [
+        "Oxygen Advantage",
+        "أول مدربة OA في السعودية",
+        "ICF PCC"
+      ],
+      "certifications": [
+        {
+          "name": "Oxygen Advantage Level 1 و2",
+          "org": "Oxygen Advantage"
+        },
+        {
+          "name": "PCC Life Coach",
+          "org": "ICF"
+        },
+        {
+          "name": "Peak Pilates Mat and Reformer",
+          "org": "Peak Pilates"
+        },
+        {
+          "name": "Spinning-SpinPower Instructor",
+          "org": ""
+        }
+      ],
+      "city": "الرياض",
+      "contactLabel": "صفحتها في Oxygen Advantage",
+      "contactUrl": "https://oxygenadvantage.com/pages/instructor/mona-soomro",
+      "country": "SA",
+      "ctaShort": "ابدئي",
+      "ctaText": "ابدئي التدريب",
+      "gender": "f",
+      "headline": [
+        "قوة جسمك",
+        "تبدأ من نَفَسك."
+      ],
+      "intro": "تدريب لياقة وبيلاتس ويوغا في الرياض وأونلاين، بدمج تقنيات التنفس الوظيفي في كل جلسة.",
+      "mode": "حضوري وأونلاين",
+      "modes": [],
+      "name": "كوتش منى سومرو",
+      "packages": [
+        {
+          "featured": true,
+          "features": [
+            "جلسات فردية",
+            "تنفس وظيفي مدمج بالجلسة"
+          ],
+          "months": 1,
+          "name": "تدريب شخصي في الرياض",
+          "price": null
+        },
+        {
+          "featured": false,
+          "features": [
+            "تدريب عن بعد",
+            "متابعة فردية"
+          ],
+          "months": 1,
+          "name": "تدريب أونلاين",
+          "price": null
+        }
+      ],
+      "photo": "",
+      "rotate": [
+        "تنفس وظيفي.",
+        "بيلاتس ويوغا.",
+        "لياقة وهدوء.",
+        "ابدئي اليوم."
+      ],
+      "social": {},
+      "specialties": [
+        "تنفس وظيفي",
+        "بيلاتس",
+        "يوغا",
+        "تدريب شخصي",
+        "لياقة عامة"
+      ],
+      "theme": "sand",
+      "title": "مدربة لياقة وتنفس وظيفي وبيلاتس",
+      "whatsapp": "",
+      "whatsappMessage": ""
+    }
+  },
+  {
+    "slug": "faisal-alkaabi",
+    "source": "https://www.ptfaisal.com/",
+    "coach": {
+      "about": "مدرب شخصي معتمد من ISSA، خبرتي في اللياقة البدنية منذ 2004، وأساعدك تحقق أهدافك اللياقية بسرعة وأمان من مقرّي في Education City Golf Club بالدوحة.",
+      "accent": "#2563EB",
+      "badges": [
+        "ISSA",
+        "خبرة منذ 2004",
+        "الدوحة"
+      ],
+      "certifications": [
+        {
+          "name": "Certified Personal Trainer",
+          "org": "ISSA"
+        }
+      ],
+      "city": "الدوحة",
+      "contactLabel": "موقع كوتش فيصل",
+      "contactUrl": "https://www.ptfaisal.com/",
+      "country": "QA",
+      "ctaShort": "ابدأ",
+      "ctaText": "ابدأ التدريب",
+      "currency": "ر.ق",
+      "currencyCode": "QAR",
+      "currencyWord": "بالريال القطري",
+      "gender": "m",
+      "headline": [
+        "هدفك اللياقي",
+        "بأسرع وأأمن طريق."
+      ],
+      "intro": "مدرب شخصي معتمد من ISSA بخبرة في اللياقة منذ 2004، في الدوحة.",
+      "mode": "حضوري — Education City Golf Club",
+      "modes": [],
+      "name": "كوتش فيصل الكعبي",
+      "packages": [
+        {
+          "featured": true,
+          "features": [
+            "تدريب فردي في الدوحة",
+            "خطة على هدفك"
+          ],
+          "months": 1,
+          "name": "تدريب شخصي",
+          "price": null
+        }
+      ],
+      "photo": "",
+      "rotate": [
+        "خبرة منذ 2004.",
+        "ISSA معتمد.",
+        "تدريب شخصي.",
+        "ابدأ الآن."
+      ],
+      "social": {},
+      "specialties": [
+        "تدريب شخصي",
+        "لياقة بدنية",
+        "خسارة وزن"
+      ],
+      "theme": "midnight",
+      "title": "مدرب شخصي معتمد من ISSA",
+      "whatsapp": "",
+      "whatsappMessage": ""
+    }
+  },
+  {
+    "slug": "ragheb-kacem",
+    "source": "https://linkedin.com/in/ragheb-kacem",
+    "coach": {
+      "about": "أخصائي قوة وتكييف بدني معتمد NSCA CSCS وطالب دكتوراه في علوم الرياضة، بخبرة تتجاوز 5 سنوات مع منتخب تونس لتنس الطاولة وأندية كرة قدم وممارسة خاصة في الرياض.",
+      "accent": "#84CC16",
+      "badges": [
+        "NSCA CSCS",
+        "طالب دكتوراه علوم رياضة",
+        "+5 سنوات خبرة"
+      ],
+      "certifications": [
+        {
+          "name": "CSCS",
+          "org": "NSCA"
+        }
+      ],
+      "city": "الرياض",
+      "contactLabel": "صفحته في LinkedIn",
+      "contactUrl": "https://linkedin.com/in/ragheb-kacem",
+      "country": "SA",
+      "ctaShort": "ابدأ",
+      "ctaText": "ابدأ التدريب",
+      "gender": "m",
+      "headline": [
+        "أقوى وأسرع",
+        "بمنهج علمي."
+      ],
+      "intro": "تدريب قوة وتكييف بدني مبني على الأدلة للرياضيين والنشطين في الرياض.",
+      "mode": "حضوري",
+      "modes": [],
+      "name": "كوتش راغب قاسم",
+      "packages": [
+        {
+          "featured": true,
+          "features": [
+            "برنامج فردي",
+            "متابعة أداء وأحمال"
+          ],
+          "months": 1,
+          "name": "تدريب قوة وتكييف فردي",
+          "price": null
+        },
+        {
+          "featured": false,
+          "features": [
+            "قوة وسرعة وقدرة",
+            "اختبارات أداء"
+          ],
+          "months": 1,
+          "name": "إعداد رياضيين",
+          "price": null
+        }
+      ],
+      "photo": "",
+      "rotate": [
+        "قوة وسرعة.",
+        "أداء رياضي.",
+        "وقاية من الإصابات.",
+        "ابدأ الآن."
+      ],
+      "social": {},
+      "specialties": [
+        "قوة وتكييف",
+        "أداء رياضي",
+        "تكوين الجسم",
+        "وقاية من الإصابات"
+      ],
+      "theme": "volt",
+      "title": "أخصائي قوة وتكييف بدني CSCS",
+      "whatsapp": "",
+      "whatsappMessage": ""
+    }
+  },
+  {
+    "slug": "mohamed-gamal-fit",
+    "source": "https://linkedin.com/in/mohamed-gamal-19889026",
+    "coach": {
+      "about": "مدرب لياقة بخبرة تتجاوز 22 سنة في قطر ومصر، درّبت أكثر من 4000 عميل وأدرت عمليات لياقة فاخرة. أقدم تدريبًا شخصيًا خاصًا في الدوحة وتدريبًا أونلاين ببرمجة مخصصة وتغذية مبنية على البيانات ومتابعة يومية.",
+      "accent": "#DC2626",
+      "badges": [
+        "+22 سنة خبرة",
+        "+4000 عميل",
+        "الدوحة وأونلاين"
+      ],
+      "certifications": [],
+      "city": "الدوحة",
+      "contactLabel": "صفحته في LinkedIn",
+      "contactUrl": "https://linkedin.com/in/mohamed-gamal-19889026",
+      "country": "QA",
+      "ctaShort": "ابدأ",
+      "ctaText": "ابدأ التدريب",
+      "currency": "ر.ق",
+      "currencyCode": "QAR",
+      "currencyWord": "بالريال القطري",
+      "gender": "m",
+      "headline": [
+        "لياقة بعد 35",
+        "بدون ما توقفك إصابة."
+      ],
+      "intro": "تدريب شخصي في الدوحة وأونلاين عالمي للرجال والنساء فوق 35، بخبرة تتجاوز 22 سنة.",
+      "mode": "حضوري وأونلاين",
+      "modes": [],
+      "name": "كوتش محمد جمال",
+      "packages": [
+        {
+          "featured": true,
+          "features": [
+            "جلسات خاصة",
+            "برنامج فردي"
+          ],
+          "months": 1,
+          "name": "تدريب شخصي حضوري في الدوحة",
+          "price": null
+        },
+        {
+          "featured": false,
+          "features": [
+            "برمجة وتغذية مخصصة",
+            "متابعة يومية عبر تطبيق"
+          ],
+          "months": 1,
+          "name": "تدريب أونلاين عالمي",
+          "price": null
+        }
+      ],
+      "photo": "",
+      "rotate": [
+        "+22 سنة خبرة.",
+        "+4000 عميل.",
+        "حضوري وأونلاين.",
+        "ابدأ الآن."
+      ],
+      "social": {},
+      "specialties": [
+        "تدريب +35",
+        "تدريب حول الإصابات",
+        "خسارة دهون",
+        "قوة وظيفية"
+      ],
+      "theme": "midnight",
+      "title": "مدرب شخصي وأونلاين بخبرة +22 سنة",
+      "whatsapp": "",
+      "whatsappMessage": ""
+    }
   }
 ]
