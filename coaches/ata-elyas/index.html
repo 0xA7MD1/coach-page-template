@@ -1025,6 +1025,90 @@ body.has-focus[data-theme="sand"] #about .card:first-child .chips{display:none}
 .reveal{animation:up var(--dur-slow) var(--ease-standard) both}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== QA 2026-12-28: احتواء النصوص داخل البطاقات + تناسق الألوان =====
+   شكوى أحمد: نصوص تخرج خارج الكارد وألوان accent تتعارض مع الثيم.
+   الإصلاح هنا في القالب لكل الصفحات، لا في صفحة واحدة. */
+/* 1) لا نص يخرج من حاويته: كسر الكلمات الطويلة (عربي/إنجليزي/روابط) */
+body,.card,.pkg,.step,.faq details,.stat,.chip,.btn,.headline,.h1,.lead,.intro,
+.badges li,.feats li,.cert,.quote p,.hero-tag,.hm-name,.hm-sub,.mk-pkg,.vxp,.sxf-list li{
+  overflow-wrap:break-word;word-break:break-word}
+.card,.pkg,.step,.faq details,.stat{min-width:0}
+img,svg,video{max-width:100%}
+/* 2) الأزرار تلتف بدل الخروج من البطاقة (أسماء باقات طويلة) */
+.btn{white-space:normal;text-align:center;height:auto;min-height:48px;padding-top:10px;padding-bottom:10px;line-height:1.35}
+.btn.sm{min-height:40px}.btn.lg{min-height:60px}
+.cta-bar .btn{min-width:0}
+.top .btn{flex:none}
+.brand{min-width:0}.brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 3) الشرائح والشارات داخل حدودها */
+.chip{max-width:100%;text-align:center}
+.badges li{max-width:100%}
+/* 4) عناوين متجاوبة لا تتجاوز عرض الجوال */
+.headline{font-size:clamp(34px,9.5vw,44px)}
+@media(min-width:1024px){.headline{font-size:68px}}
+[data-theme="sand"] .headline{font-size:clamp(36px,9.5vw,64px)}
+@media(min-width:1024px){[data-theme="sand"] .headline{font-size:104px}}
+[data-theme="volt"] .headline{font-size:clamp(32px,9vw,40px)}
+@media(min-width:1024px){[data-theme="volt"] .headline{font-size:60px}}
+[data-theme="midnight"] .headline{font-size:clamp(38px,9.5vw,64px)}
+@media(min-width:900px){[data-theme="midnight"] .headline{font-size:clamp(40px,5.2vw,76px)}}
+body.hero-photo .headline,body.hero-photo[data-theme="midnight"] .hero-copy .headline{font-size:clamp(34px,9.5vw,56px)}
+@media(min-width:900px){body.hero-photo .headline,body.hero-photo[data-theme="midnight"] .hero-copy .headline{font-size:clamp(44px,5vw,76px)}}
+.h1{font-size:clamp(26px,6.5vw,32px)}
+@media(min-width:1024px){.h1{font-size:40px}}
+[data-theme="midnight"] .h1{font-size:clamp(28px,7vw,40px)}
+@media(min-width:1024px){[data-theme="midnight"] .h1{font-size:52px}}
+[data-theme="sand"] .h1{font-size:clamp(28px,7vw,40px)}
+@media(min-width:1024px){[data-theme="sand"] .h1{font-size:52px}}
+.price b{font-size:clamp(30px,8vw,44px)}
+.price b.ask{font-size:clamp(22px,6vw,26px)}
+.stat b{font-size:clamp(24px,7vw,34px)}
+@media(min-width:1024px){.stat b{font-size:48px}}
+.pkg h3{overflow-wrap:break-word}
+/* 5) شبكات مرنة: باقات بعددها الفعلي بدل 3 أعمدة ثابتة تترك فراغًا/تضغط */
+.pk{grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.pk{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:stretch}}
+.steps{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+[data-theme="sand"] .steps{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){[data-theme="sand"] .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){[data-theme="sand"] .steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 6) صورة صغيرة الدقة (150px من إنستقرام) بحجم قريب من أصلها في كل الثيمات */
+body.photo-sm .hero-media{width:min(100%,360px);margin-inline:auto}
+body.photo-sm[data-theme="sand"] .mk-photo{width:min(100%,360px);margin-inline:auto;aspect-ratio:1/1}
+body.photo-sm[data-theme="volt"] .hero-media{aspect-ratio:1/1;min-height:0}
+@media(min-width:900px){body.photo-sm[data-theme="volt"] .hero-media{height:auto;min-height:0}}
+/* 7) لون مخصص متناسق: كل المشتقات من accent واحد بدل تعارضه مع الثيم */
+body.custom-accent{--accent-soft:color-mix(in srgb,var(--accent) 16%,var(--bg));
+  --tile-accent-bg:color-mix(in srgb,var(--accent) 18%,var(--bg));--tile-accent-fg:var(--accent);
+  --highlight:var(--accent);--avatar-bg:var(--accent);
+  --ring-focus:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+body.custom-accent[data-theme="volt"]{--primary:var(--accent);--primary-contrast:var(--accent-contrast);
+  --grad-hero:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%,#000) 0%,color-mix(in srgb,var(--accent) 42%,#000) 55%,color-mix(in srgb,var(--accent) 72%,#000) 100%);
+  --badge-new:var(--accent);--badge-new-text:var(--accent-contrast)}
+body.custom-accent[data-theme="volt"] .b-accent,body.custom-accent[data-theme="volt"] .b-primary,
+body.custom-accent[data-theme="volt"] .closing .b-light{box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 62%,#000)}
+body.custom-accent[data-theme="volt"] .hero-copy{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+body.custom-accent[data-theme="volt"] .hero-media{background:linear-gradient(160deg,#1A1A1A,color-mix(in srgb,var(--accent) 45%,#000))}
+body.custom-accent[data-theme="volt"] .offer-tag{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 55%,#fff)}
+body.custom-accent[data-theme="sand"]{--accent-soft:color-mix(in srgb,var(--accent) 14%,#F7F7F3);
+  --tile-accent-bg:color-mix(in srgb,var(--accent) 14%,#F7F7F3);
+  --tile-accent-fg:color-mix(in srgb,var(--accent) 78%,#1A1A1A);
+  --grad-frame:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.55) 30%,transparent 41%),
+    linear-gradient(112deg,transparent 52%,rgba(255,255,255,.45) 60%,transparent 70%),
+    linear-gradient(135deg,color-mix(in srgb,var(--accent) 72%,#FFF3E0) 0%,color-mix(in srgb,var(--accent) 34%,#FBF6EC) 35%,color-mix(in srgb,var(--accent) 88%,#3A2A18) 70%,color-mix(in srgb,var(--accent) 62%,#FFF3E0) 100%);
+  --grad-hero:linear-gradient(135deg,color-mix(in srgb,var(--accent) 66%,#FFF3E0) 0%,color-mix(in srgb,var(--accent) 26%,#FBF6EC) 40%,color-mix(in srgb,var(--accent) 85%,#3A2A18) 75%,color-mix(in srgb,var(--accent) 55%,#FFF3E0) 100%)}
+body.custom-accent[data-theme="sand"] .chip.acc{color:color-mix(in srgb,var(--accent) 76%,#1A1A1A)}
+body.custom-accent[data-theme="sand"] .wm text{stroke:color-mix(in srgb,var(--accent) 70%,#F1EFE8)}
+body.custom-accent[data-theme="midnight"] .b-accent{color:var(--accent-contrast)}
+body.custom-accent .chip.acc{color:var(--accent)}
+body.custom-accent[data-theme="sand"] .chip.acc{color:color-mix(in srgb,var(--accent) 76%,#1A1A1A)}
+/* تباين مقروء حتى قبل حركة إضاءة الكلمات، ورقم فولت من لون المدرب */
+[data-theme="sand"] .ab-txt{color:#8A857B}
+body.custom-accent .vxp-n{-webkit-text-stroke-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.sxf-list li{max-width:100%}
 </style>
 </head>
 <body data-theme="midnight">
@@ -1259,7 +1343,7 @@ document.getElementById("app").innerHTML = `
   ${C.sample ? `<div class="sample">بيانات تجريبية للمعاينة. استبدلها ببيانات المدرب قبل الإرسال.</div>` : ""}
   ${C.offer?.label ? `<div class="topbar"><span>${esc(C.offer.label)}</span>${C.offer.endsAt ? `<span class="cd num" data-end="${esc(C.offer.endsAt)}">--d --:--:--</span>` : ""}<a href="${C.packages?.length ? "#packages" : subUrl()}">${g("شوف","شوفي")} الباقات ‹</a></div>` : ""}
   <header class="top"><div class="wrap">
-    <a class="brand" href="#top"><span class="av">${esc(initial)}</span><span>${esc(C.name)}</span></a>
+    <a class="brand" href="#top"><span class="av">${safeUrl(C.photo) ? `<img src="${safeUrl(C.photo)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">` : esc(initial)}</span><span>${esc(C.name)}</span></a>
     <nav class="nav">${C.sections.includes("about")?`<a href="#about">${(C.aboutLabel || cg("عن المدرب","عن المدربة"))}</a>`:""}${C.sections.includes("transformations")?`<a href="#results">النتائج</a>`:""}${C.sections.includes("packages")?`<a href="#packages">الباقات</a>`:""}${C.sections.includes("faq")?`<a href="#faq">الأسئلة</a>`:""}</nav>
     <a class="btn sm b-primary" href="${C.packages?.length ? "#packages" : subUrl()}">${esc(C.ctaShort || g("اشترك","اشتركي"))}</a>
   </div></header>
@@ -1295,9 +1379,18 @@ const setTheme = t => {
 setTheme(C.theme);
 const nb = document.querySelector(".notice");
 if (nb) { document.body.classList.add("has-notice"); const nh = () => document.body.style.setProperty("--notice-h", nb.offsetHeight + "px"); nh(); addEventListener("resize", nh); }
-if (/^#[0-9a-f]{3,8}$/i.test(C.accent||"")) { document.body.style.setProperty("--accent", C.accent); document.body.classList.add("custom-accent"); }
+if (/^#[0-9a-f]{3,8}$/i.test(C.accent||"")) {
+  document.body.style.setProperty("--accent", C.accent);
+  /* تباين نص الأزرار يُحسب من إضاءة اللون نفسه، لا يُترك للون الثيم */
+  let hx = C.accent.slice(1); if (hx.length === 3) hx = [...hx].map(ch => ch + ch).join("");
+  const [r, g2, b] = [0, 2, 4].map(i => parseInt(hx.slice(i, i + 2), 16) / 255)
+    .map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4));
+  const lum = .2126 * r + .7152 * g2 + .0722 * b;
+  document.body.style.setProperty("--accent-contrast", lum > .32 ? "#101010" : "#FFFFFF");
+  document.body.classList.add("custom-accent");
+}
 if (C.heroStyle === "photo") document.body.classList.add("hero-photo");
-if (C.heroStyle === "photo" && C.photoSmall) document.body.classList.add("photo-sm");
+if (C.photoSmall) document.body.classList.add("photo-sm");
 if ((C.specialties || []).filter(Boolean).length >= 3) document.body.classList.add("has-focus");
 document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t)));
 

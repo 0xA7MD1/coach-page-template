@@ -76,9 +76,9 @@ const COACH = {
   "mode": "حضوري في الرياض",
   "headline": [
     "ملاكمة ولياقة",
-    "بقوة وثقة."
+    "بقوة وصحة."
   ],
-  "intro": "مدربة ملاكمة ولياقة في الرياض، أساعدك تبقين قوية وصحية بتدريب ممتع ومحفز.",
+  "intro": "مدربة ملاكمة ولياقة في الرياض، أساعدك تبقين قوية وصحية — للتدريب والنصائح راسليني DM.",
   "rotate": [
     "ملاكمة.",
     "قوة ولياقة.",
@@ -89,38 +89,28 @@ const COACH = {
   "badges": [
     "الرياض",
     "ملاكمة ولياقة",
-    "تواصل DM"
+    "التواصل DM"
   ],
-  "photo": "",
+  "photo": "data:image/jpeg;base64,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",
   "whatsapp": "",
   "whatsappMessage": "",
-  "about": "مدربة ملاكمة ولياقة في الرياض، أقدم تدريبًا يساعدك على بناء القوة والحفاظ على صحتك ولياقتك، والتواصل للتدريب عبر الرسائل الخاصة.",
+  "about": "كوتش مروة، مدربة ملاكمة ولياقة مقيمة في الرياض. تقدم التدريب عبر التواصل بالرسائل الخاصة، وتركيزها كما تصفه: أن تبقي قوية وصحية.",
   "specialties": [
     "ملاكمة",
     "لياقة بدنية",
-    "قوة وتحمل"
+    "قوة وصحة عامة"
   ],
   "certifications": [],
   "packages": [
     {
-      "name": "تدريب ملاكمة ولياقة",
-      "months": 1,
-      "price": null,
       "featured": true,
       "features": [
-        "جلسات مخصصة",
-        "تقنيات ملاكمة"
-      ]
-    },
-    {
-      "name": "لياقة وقوة",
-      "months": 1,
-      "price": null,
-      "featured": false,
-      "features": [
-        "برنامج تدريبي",
-        "متابعة تقدم"
-      ]
+        "التفاصيل والمواعيد عبر DM",
+        "في الرياض"
+      ],
+      "months": null,
+      "name": "تدريب ملاكمة ولياقة",
+      "price": null
     }
   ],
   "social": {
@@ -134,6 +124,7 @@ const COACH = {
   "contactLabel": "حسابها في إنستقرام",
   "ctaText": "ابدئي التدريب",
   "ctaShort": "ابدئي",
+  "photoSmall": true,
   "notice": "نموذج صفحة مقترح لـ كوتش مروة · غير رسمي"
 };
 </script>
@@ -1013,6 +1004,90 @@ body.has-focus[data-theme="sand"] #about .card:first-child .chips{display:none}
 .reveal{animation:up var(--dur-slow) var(--ease-standard) both}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== QA 2026-12-28: احتواء النصوص داخل البطاقات + تناسق الألوان =====
+   شكوى أحمد: نصوص تخرج خارج الكارد وألوان accent تتعارض مع الثيم.
+   الإصلاح هنا في القالب لكل الصفحات، لا في صفحة واحدة. */
+/* 1) لا نص يخرج من حاويته: كسر الكلمات الطويلة (عربي/إنجليزي/روابط) */
+body,.card,.pkg,.step,.faq details,.stat,.chip,.btn,.headline,.h1,.lead,.intro,
+.badges li,.feats li,.cert,.quote p,.hero-tag,.hm-name,.hm-sub,.mk-pkg,.vxp,.sxf-list li{
+  overflow-wrap:break-word;word-break:break-word}
+.card,.pkg,.step,.faq details,.stat{min-width:0}
+img,svg,video{max-width:100%}
+/* 2) الأزرار تلتف بدل الخروج من البطاقة (أسماء باقات طويلة) */
+.btn{white-space:normal;text-align:center;height:auto;min-height:48px;padding-top:10px;padding-bottom:10px;line-height:1.35}
+.btn.sm{min-height:40px}.btn.lg{min-height:60px}
+.cta-bar .btn{min-width:0}
+.top .btn{flex:none}
+.brand{min-width:0}.brand span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 3) الشرائح والشارات داخل حدودها */
+.chip{max-width:100%;text-align:center}
+.badges li{max-width:100%}
+/* 4) عناوين متجاوبة لا تتجاوز عرض الجوال */
+.headline{font-size:clamp(34px,9.5vw,44px)}
+@media(min-width:1024px){.headline{font-size:68px}}
+[data-theme="sand"] .headline{font-size:clamp(36px,9.5vw,64px)}
+@media(min-width:1024px){[data-theme="sand"] .headline{font-size:104px}}
+[data-theme="volt"] .headline{font-size:clamp(32px,9vw,40px)}
+@media(min-width:1024px){[data-theme="volt"] .headline{font-size:60px}}
+[data-theme="midnight"] .headline{font-size:clamp(38px,9.5vw,64px)}
+@media(min-width:900px){[data-theme="midnight"] .headline{font-size:clamp(40px,5.2vw,76px)}}
+body.hero-photo .headline,body.hero-photo[data-theme="midnight"] .hero-copy .headline{font-size:clamp(34px,9.5vw,56px)}
+@media(min-width:900px){body.hero-photo .headline,body.hero-photo[data-theme="midnight"] .hero-copy .headline{font-size:clamp(44px,5vw,76px)}}
+.h1{font-size:clamp(26px,6.5vw,32px)}
+@media(min-width:1024px){.h1{font-size:40px}}
+[data-theme="midnight"] .h1{font-size:clamp(28px,7vw,40px)}
+@media(min-width:1024px){[data-theme="midnight"] .h1{font-size:52px}}
+[data-theme="sand"] .h1{font-size:clamp(28px,7vw,40px)}
+@media(min-width:1024px){[data-theme="sand"] .h1{font-size:52px}}
+.price b{font-size:clamp(30px,8vw,44px)}
+.price b.ask{font-size:clamp(22px,6vw,26px)}
+.stat b{font-size:clamp(24px,7vw,34px)}
+@media(min-width:1024px){.stat b{font-size:48px}}
+.pkg h3{overflow-wrap:break-word}
+/* 5) شبكات مرنة: باقات بعددها الفعلي بدل 3 أعمدة ثابتة تترك فراغًا/تضغط */
+.pk{grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.pk{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:stretch}}
+.steps{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+[data-theme="sand"] .steps{grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){[data-theme="sand"] .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){[data-theme="sand"] .steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 6) صورة صغيرة الدقة (150px من إنستقرام) بحجم قريب من أصلها في كل الثيمات */
+body.photo-sm .hero-media{width:min(100%,360px);margin-inline:auto}
+body.photo-sm[data-theme="sand"] .mk-photo{width:min(100%,360px);margin-inline:auto;aspect-ratio:1/1}
+body.photo-sm[data-theme="volt"] .hero-media{aspect-ratio:1/1;min-height:0}
+@media(min-width:900px){body.photo-sm[data-theme="volt"] .hero-media{height:auto;min-height:0}}
+/* 7) لون مخصص متناسق: كل المشتقات من accent واحد بدل تعارضه مع الثيم */
+body.custom-accent{--accent-soft:color-mix(in srgb,var(--accent) 16%,var(--bg));
+  --tile-accent-bg:color-mix(in srgb,var(--accent) 18%,var(--bg));--tile-accent-fg:var(--accent);
+  --highlight:var(--accent);--avatar-bg:var(--accent);
+  --ring-focus:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+body.custom-accent[data-theme="volt"]{--primary:var(--accent);--primary-contrast:var(--accent-contrast);
+  --grad-hero:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%,#000) 0%,color-mix(in srgb,var(--accent) 42%,#000) 55%,color-mix(in srgb,var(--accent) 72%,#000) 100%);
+  --badge-new:var(--accent);--badge-new-text:var(--accent-contrast)}
+body.custom-accent[data-theme="volt"] .b-accent,body.custom-accent[data-theme="volt"] .b-primary,
+body.custom-accent[data-theme="volt"] .closing .b-light{box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 62%,#000)}
+body.custom-accent[data-theme="volt"] .hero-copy{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+body.custom-accent[data-theme="volt"] .hero-media{background:linear-gradient(160deg,#1A1A1A,color-mix(in srgb,var(--accent) 45%,#000))}
+body.custom-accent[data-theme="volt"] .offer-tag{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 55%,#fff)}
+body.custom-accent[data-theme="sand"]{--accent-soft:color-mix(in srgb,var(--accent) 14%,#F7F7F3);
+  --tile-accent-bg:color-mix(in srgb,var(--accent) 14%,#F7F7F3);
+  --tile-accent-fg:color-mix(in srgb,var(--accent) 78%,#1A1A1A);
+  --grad-frame:linear-gradient(112deg,transparent 18%,rgba(255,255,255,.55) 30%,transparent 41%),
+    linear-gradient(112deg,transparent 52%,rgba(255,255,255,.45) 60%,transparent 70%),
+    linear-gradient(135deg,color-mix(in srgb,var(--accent) 72%,#FFF3E0) 0%,color-mix(in srgb,var(--accent) 34%,#FBF6EC) 35%,color-mix(in srgb,var(--accent) 88%,#3A2A18) 70%,color-mix(in srgb,var(--accent) 62%,#FFF3E0) 100%);
+  --grad-hero:linear-gradient(135deg,color-mix(in srgb,var(--accent) 66%,#FFF3E0) 0%,color-mix(in srgb,var(--accent) 26%,#FBF6EC) 40%,color-mix(in srgb,var(--accent) 85%,#3A2A18) 75%,color-mix(in srgb,var(--accent) 55%,#FFF3E0) 100%)}
+body.custom-accent[data-theme="sand"] .chip.acc{color:color-mix(in srgb,var(--accent) 76%,#1A1A1A)}
+body.custom-accent[data-theme="sand"] .wm text{stroke:color-mix(in srgb,var(--accent) 70%,#F1EFE8)}
+body.custom-accent[data-theme="midnight"] .b-accent{color:var(--accent-contrast)}
+body.custom-accent .chip.acc{color:var(--accent)}
+body.custom-accent[data-theme="sand"] .chip.acc{color:color-mix(in srgb,var(--accent) 76%,#1A1A1A)}
+/* تباين مقروء حتى قبل حركة إضاءة الكلمات، ورقم فولت من لون المدرب */
+[data-theme="sand"] .ab-txt{color:#8A857B}
+body.custom-accent .vxp-n{-webkit-text-stroke-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.sxf-list li{max-width:100%}
 </style>
 </head>
 <body data-theme="volt">
@@ -1247,7 +1322,7 @@ document.getElementById("app").innerHTML = `
   ${C.sample ? `<div class="sample">بيانات تجريبية للمعاينة. استبدلها ببيانات المدرب قبل الإرسال.</div>` : ""}
   ${C.offer?.label ? `<div class="topbar"><span>${esc(C.offer.label)}</span>${C.offer.endsAt ? `<span class="cd num" data-end="${esc(C.offer.endsAt)}">--d --:--:--</span>` : ""}<a href="${C.packages?.length ? "#packages" : subUrl()}">${g("شوف","شوفي")} الباقات ‹</a></div>` : ""}
   <header class="top"><div class="wrap">
-    <a class="brand" href="#top"><span class="av">${esc(initial)}</span><span>${esc(C.name)}</span></a>
+    <a class="brand" href="#top"><span class="av">${safeUrl(C.photo) ? `<img src="${safeUrl(C.photo)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">` : esc(initial)}</span><span>${esc(C.name)}</span></a>
     <nav class="nav">${C.sections.includes("about")?`<a href="#about">${(C.aboutLabel || cg("عن المدرب","عن المدربة"))}</a>`:""}${C.sections.includes("transformations")?`<a href="#results">النتائج</a>`:""}${C.sections.includes("packages")?`<a href="#packages">الباقات</a>`:""}${C.sections.includes("faq")?`<a href="#faq">الأسئلة</a>`:""}</nav>
     <a class="btn sm b-primary" href="${C.packages?.length ? "#packages" : subUrl()}">${esc(C.ctaShort || g("اشترك","اشتركي"))}</a>
   </div></header>
@@ -1283,9 +1358,18 @@ const setTheme = t => {
 setTheme(C.theme);
 const nb = document.querySelector(".notice");
 if (nb) { document.body.classList.add("has-notice"); const nh = () => document.body.style.setProperty("--notice-h", nb.offsetHeight + "px"); nh(); addEventListener("resize", nh); }
-if (/^#[0-9a-f]{3,8}$/i.test(C.accent||"")) { document.body.style.setProperty("--accent", C.accent); document.body.classList.add("custom-accent"); }
+if (/^#[0-9a-f]{3,8}$/i.test(C.accent||"")) {
+  document.body.style.setProperty("--accent", C.accent);
+  /* تباين نص الأزرار يُحسب من إضاءة اللون نفسه، لا يُترك للون الثيم */
+  let hx = C.accent.slice(1); if (hx.length === 3) hx = [...hx].map(ch => ch + ch).join("");
+  const [r, g2, b] = [0, 2, 4].map(i => parseInt(hx.slice(i, i + 2), 16) / 255)
+    .map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4));
+  const lum = .2126 * r + .7152 * g2 + .0722 * b;
+  document.body.style.setProperty("--accent-contrast", lum > .32 ? "#101010" : "#FFFFFF");
+  document.body.classList.add("custom-accent");
+}
 if (C.heroStyle === "photo") document.body.classList.add("hero-photo");
-if (C.heroStyle === "photo" && C.photoSmall) document.body.classList.add("photo-sm");
+if (C.photoSmall) document.body.classList.add("photo-sm");
 if ((C.specialties || []).filter(Boolean).length >= 3) document.body.classList.add("has-focus");
 document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.t)));
 
