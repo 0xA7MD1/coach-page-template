@@ -1136,8 +1136,8 @@ const subUrl = pkg => safeUrl(C.subscribeUrl) || wa(pkg ? `السلام عليك
 const cg = (m, f) => (C.coachGender || C.gender) === "f" ? f : m;
 const altUrl = safeUrl(C.contactUrl);
 const contactHref = msg => waNum ? wa(msg) : (altUrl || "#how");
-const contactBtn = (cls, waCls = "") => waNum ? `<a class="btn lg ${cls}${waCls}" href="${wa()}" target="_blank" rel="noopener">${ico("wa")} تواصل واتساب</a>`
-  : altUrl ? `<a class="btn lg ${cls}" href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : "";
+const contactBtn = (cls, waCls = "") => waNum ? `<a class="btn lg ${cls}${waCls}" href="${wa()}" target="_blank" rel="noopener">${ico("wa")} ${g("راسلني واتساب","راسليني واتساب")}</a>`
+  : altUrl ? `<a class="btn lg ${cls}" href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || g("تواصل معي","تواصلي معي"))}</a>` : "";
 const reach = waNum ? g("راسلني واتساب", "راسليني واتساب") : g("تواصل معي", "تواصلي معي");
 const ctaMain = C.ctaText || g("اشترك الآن","اشتركي الآن");
 const initial = (C.name||"م").replace(/^(كابتن|الكابتن|المدرب|المدربة|د\.|coach)\s*/i,"").trim().charAt(0);
@@ -1212,11 +1212,11 @@ const tick = () => {
 const extras = () => {
   const sp = (C.specialties || []).filter(Boolean), bd = (C.badges || []).filter(Boolean).slice(0, 3);
   let h = "";
-  if (sp.length >= 3) h += `<section class="sx-focus"><span class="eb">${ico("star")}المجالات</span><h2 class="display h1">مجالات العمل</h2>
+  if (sp.length >= 3) h += `<section class="sx-focus"><span class="eb">${ico("star")}تخصصاتي</span><h2 class="display h1">مجالات عملي</h2>
     <ol class="sxf-list">${sp.slice(0, 8).map((x, i) => `<li style="--i:${i}"><span class="num">${String(i + 1).padStart(2, "0")}</span><b>${esc(x)}</b>${ico("arrow", "flip")}</li>`).join("")}</ol></section>`;
   if (bd.length >= 2) h += `<section class="vx-power"><h2 class="display h1">${g("وش تاخذ معي","وش تاخذين معي")}</h2>
     <div class="vxp-grid">${bd.map((b, i) => `<div class="vxp" style="--i:${i}"><span class="vxp-n" aria-hidden="true">0${i + 1}</span><span class="vxp-ico">${ico(["check","users","award"][i % 3])}</span><b>${esc(b)}</b></div>`).join("")}</div></section>`;
-  if (sp.length >= 2) h += `<section class="vx-words" aria-label="التخصصات: ${esc(sp.slice(0, 6).join("، "))}"><div class="vxw" aria-hidden="true">${sp.slice(0, 6).map((x, i) => `<div class="vxw-row" style="--d:${i % 2 ? -1 : 1}"><span class="vxw-t" data-t="${esc(x)}">${esc(x)}</span></div>`).join("")}</div></section>`;
+  if (sp.length >= 2) h += `<section class="vx-words" aria-label="تخصصاتي: ${esc(sp.slice(0, 6).join("، "))}"><div class="vxw" aria-hidden="true">${sp.slice(0, 6).map((x, i) => `<div class="vxw-row" style="--d:${i % 2 ? -1 : 1}"><span class="vxw-t" data-t="${esc(x)}">${esc(x)}</span></div>`).join("")}</div></section>`;
   return h;
 };
 
@@ -1249,9 +1249,9 @@ const S = {
         <div class="mk-body"><div class="mk-photo">${media(C.photo, heroArt(), C.name)}</div>
         <div class="mk-side"><div class="mk-hi">${esc(C.title || C.name)}</div>
           ${C.stats?.length ? `<div class="mk-stats">${C.stats.slice(0,3).map(s=>`<div><b class="num">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("")}</div>` : ""}
-          ${f ? `<div class="mk-pkg"><span class="mk-l">${f.featured && C.packages.length > 1 ? "الأكثر طلباً" : "باقة"}</span><b>${esc(f.name)}${hasPrice(f) ? ` · <span class="num">${fmt(f.price)}</span> ${esc(C.currency)}` : ""}</b><ul>${(f.features||[]).slice(0,3).map(x=>`<li>${ico("check")}${esc(x)}</li>`).join("")}</ul></div>` : ""}
+          ${f ? `<div class="mk-pkg"><span class="mk-l">${f.featured && C.packages.length > 1 ? "باقتي الأكثر طلبًا" : "باقتي"}</span><b>${esc(f.name)}${hasPrice(f) ? ` · <span class="num">${fmt(f.price)}</span> ${esc(C.currency)}` : ""}</b><ul>${(f.features||[]).slice(0,3).map(x=>`<li>${ico("check")}${esc(x)}</li>`).join("")}</ul></div>` : ""}
         </div></div></div>`; })()}
-      <div class="hm-cap"><span class="hm-label">${esc(C.title || cg("المدرب","المدربة"))}</span><b class="display hm-name">${esc(C.name)}</b>${C.city||C.mode ? `<span class="hm-sub">${esc([C.city, C.mode].filter(Boolean).join(" · "))}</span>` : ""}</div>
+      <div class="hm-cap"><span class="hm-label">${esc(C.title || cg("مدربك","مدربتك"))}</span><b class="display hm-name">${esc(C.name)}</b>${C.city||C.mode ? `<span class="hm-sub">${esc([C.city, C.mode].filter(Boolean).join(" · "))}</span>` : ""}</div>
     </div>
   </section>${marquee()}`,
 
@@ -1260,11 +1260,11 @@ const S = {
 
   about: () => `<section id="about"><div class="grid2">
     <div class="card">
-      <h2 class="display h1">عن ${esc(C.name)}</h2>
+      <h2 class="display h1">عنّي أنا ${esc(shortName)}</h2>
       ${C.about ? `<p class="muted ab-txt" style="font-size:17px">${esc(C.about).split(/\s+/).filter(Boolean).map(w=>`<span class="mw">${w}</span>`).join(" ")}</p>` : ""}
       ${C.specialties?.length ? `<div class="chips" style="margin-top:var(--space-6)">${C.specialties.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}
     </div>
-    ${C.certifications?.length ? `<div class="card"><h3 style="margin:0 0 var(--space-2);font-size:20px">الشهادات</h3>
+    ${C.certifications?.length ? `<div class="card"><h3 style="margin:0 0 var(--space-2);font-size:20px">شهاداتي</h3>
       ${C.certifications.map(c=>`<div class="cert"><span class="tile">${ico("award")}</span><div><b>${esc(c.name)}</b><div class="muted" style="font-size:14px">${esc(c.org)}</div></div></div>`).join("")}
     </div>` : ""}
   </div></section>${extras()}`,
@@ -1273,7 +1273,7 @@ const S = {
     const list = (C.transformations||[]).filter(t => t.consent);
     if (!list.length) return "";
     return `<section id="results">
-      <div class="sec-head"><div><span class="eb">${ico("swap")}النتائج</span><h2 class="display h1">التحوّلات</h2><p class="lead">اسحب على الصورة للمقارنة بين قبل وبعد.</p></div>
+      <div class="sec-head"><div><span class="eb">${ico("swap")}النتائج</span><h2 class="display h1">تحوّلات متدربيني</h2><p class="lead">اسحب على الصورة للمقارنة بين قبل وبعد.</p></div>
         <div class="rail-nav"><button class="ctl" data-dir="-1" aria-label="السابق">${ico("arrow")}</button><button class="ctl" data-dir="1" aria-label="التالي">${ico("arrow","flip")}</button></div></div>
       <div class="rail" id="rail" tabindex="0">${list.map((t,i)=>`<div>
         <div class="ba">
@@ -1285,20 +1285,20 @@ const S = {
         </div>
         <div class="tr-meta"><div><b>${esc(t.label)}</b> <span class="muted" style="font-size:14px">· ${esc(t.duration)}</span></div>${t.result?`<span class="badge num">${esc(t.result)}</span>`:""}</div>
       </div>`).join("")}</div>
-      <p class="note">الصور منشورة بموافقة أصحابها.</p>
+      <p class="note">أنشر الصور بموافقة أصحابها.</p>
     </section>`;
   },
 
   packages: () => C.packages?.length ? `<section id="packages">
-    <span class="eb">${ico("gem")}الباقات</span><h2 class="display h1">${C.packages.some(hasPrice) ? "الباقات والأسعار" : "الباقات"}</h2>
-    <p class="lead">${C.packages.some(hasPrice) ? `الأسعار ${C.currencyWord || "بالريال"}${C.vatIncluded == null ? "" : C.vatIncluded ? " وشاملة ضريبة القيمة المضافة" : " وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : `${reach} وأعطيك التفاصيل والسعر المناسب لهدفك.`}</p>
+    <span class="eb">${ico("gem")}باقاتي</span><h2 class="display h1">${C.packages.some(hasPrice) ? "باقاتي وأسعاري" : "باقاتي"}</h2>
+    <p class="lead">${C.packages.some(hasPrice) ? `أسعاري ${C.currencyWord || "بالريال"}${C.vatIncluded == null ? "" : C.vatIncluded ? " وشاملة ضريبة القيمة المضافة" : " وتضاف لها ضريبة القيمة المضافة ١٥٪"}.` : `${reach} وأعطيك التفاصيل والسعر المناسب لهدفك.`}</p>
     <div class="pk${C.packages.length === 1 ? " solo" : ""}">${C.packages.map(p => {
       const per = !hasPrice(p) ? "" : p.per ? esc(p.per) : p.months > 1 ? `يعادل <span class="num">${fmt(Math.round(p.price/p.months))}</span> ${esc(C.currency)} بالشهر` : "يتجدد شهرياً بطلبك";
       const card = `<div class="card pkg ${p.featured?"feat":""}">
-        ${p.featured && C.packages.length > 1 ? `<span class="pop">الأكثر طلباً</span>` : ""}
+        ${p.featured && C.packages.length > 1 ? `<span class="pop">الأكثر طلبًا عندي</span>` : ""}
         <h3>${esc(p.name)}</h3>
         ${hasPrice(p) ? `<div class="price"><b class="num">${fmt(p.price)}</b><span class="muted">${esc(C.currency)}</span></div>
-        <div class="price-sub">${per}${C.vatIncluded == null ? "" : C.vatIncluded ? " · شامل الضريبة" : " · + ضريبة ١٥٪"}</div>` : `<div class="price"><b class="ask">السعر عند التواصل</b></div><div class="price-sub">${p.note ? esc(p.note) : (waNum ? g("اسأل عن التفاصيل على واتساب","اسألي عن التفاصيل على واتساب") : g("اسأل عن التفاصيل","اسألي عن التفاصيل"))}</div>`}
+        <div class="price-sub">${per}${C.vatIncluded == null ? "" : C.vatIncluded ? " · شامل الضريبة" : " · + ضريبة ١٥٪"}</div>` : `<div class="price"><b class="ask">اسألني عن السعر</b></div><div class="price-sub">${p.note ? esc(p.note) : (waNum ? g("راسلني واتساب وأعطيك التفاصيل","راسليني واتساب وأعطيك التفاصيل") : g("راسلني وأعطيك التفاصيل","راسليني وأعطيك التفاصيل"))}</div>`}
         <ul class="feats">${(p.features||[]).map(f=>`<li>${ico("check")}<span>${esc(f)}</span></li>`).join("")}</ul>
         <a class="btn block md ${p.featured?"b-accent":"b-primary"}" href="${hasPrice(p) ? subUrl(p.name) : contactHref(`السلام عليكم، أبي أستفسر عن ${p.name}`)}"${(hasPrice(p) ? subUrl(p.name) : contactHref("")).startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${hasPrice(p) ? g("اشترك في","اشتركي في") : g("اسأل عن","اسألي عن")} ${esc(p.name)}</a>
       </div>`;
@@ -1307,19 +1307,19 @@ const S = {
   </section>` : "",
 
   steps: () => C.steps?.length ? `<section id="how">
-    <span class="eb">${ico("check")}كيف يشتغل</span><h2 class="display h1">${esc(C.stepsTitle || "كيف يشتغل البرنامج")}</h2><p class="lead">${esc(C.stepsLead || "من الاشتراك لين أول نتيجة.")}</p>
+    <span class="eb">${ico("check")}كيف نشتغل معًا</span><h2 class="display h1">${esc(C.stepsTitle || g("كيف تبدأ معي","كيف تبدئين معي"))}</h2><p class="lead">${esc(C.stepsLead || "من أول رسالة لين أول نتيجة معي.")}</p>
     <div class="steps">${C.steps.map((s,i)=>`<div class="step"><span class="n num" data-nn="${String(i+1).padStart(2,"0")}">${i+1}</span><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`).join("")}</div>
   </section>` : "",
 
   testimonials: () => C.testimonials?.length ? `<section>
-    <span class="eb">${ico("star")}الآراء</span><h2 class="display h1">وش قالوا المتدربين</h2><p class="lead">آراء من متدربين حقيقيين.</p>
+    <span class="eb">${ico("star")}الآراء</span><h2 class="display h1">وش قالوا متدربيني</h2><p class="lead">آراء حقيقية من متدربيني.</p>
     <div class="pk">${C.testimonials.map(t=>`<div class="card quote">
       <div class="stars" aria-label="${esc(t.rating)} من 5">${ico("star").repeat(Math.max(0,Math.min(5,t.rating|0)))}</div>
       <p>${esc(t.text)}</p><b class="muted" style="font-size:15px">${esc(t.name)}</b></div>`).join("")}</div>
   </section>` : "",
 
   faq: () => C.faq?.length ? `<section id="faq">
-    <span class="eb">${ico("plus")}أسئلة</span><h2 class="display h1">الأسئلة الشائعة</h2><p class="lead">${`إذا سؤالك مو هنا، ${reach}.`}</p>
+    <span class="eb">${ico("plus")}أسئلة</span><h2 class="display h1">أسئلة أتلقاها كثيرًا</h2><p class="lead">${`إذا سؤالك مو هنا، ${reach}.`}</p>
     <div class="faq">${C.faq.map(f=>`<details><summary>${esc(f.q)}${ico("plus")}</summary><p>${esc(f.a)}</p></details>`).join("")}</div>
   </section>` : ""
 };
@@ -1330,11 +1330,11 @@ const legal = [["privacy","سياسة الخصوصية"],["terms","الشروط"
 
 document.getElementById("app").innerHTML = `
   ${C.notice ? `<div class="notice" role="note">${esc(C.notice)}</div>` : ""}
-  ${C.sample ? `<div class="sample">بيانات تجريبية للمعاينة. استبدلها ببيانات المدرب قبل الإرسال.</div>` : ""}
-  ${C.offer?.label ? `<div class="topbar"><span>${esc(C.offer.label)}</span>${C.offer.endsAt ? `<span class="cd num" data-end="${esc(C.offer.endsAt)}">--d --:--:--</span>` : ""}<a href="${C.packages?.length ? "#packages" : subUrl()}">${g("شوف","شوفي")} الباقات ‹</a></div>` : ""}
+  ${C.sample ? `<div class="sample">بيانات تجريبية للمعاينة.</div>` : ""}
+  ${C.offer?.label ? `<div class="topbar"><span>${esc(C.offer.label)}</span>${C.offer.endsAt ? `<span class="cd num" data-end="${esc(C.offer.endsAt)}">--d --:--:--</span>` : ""}<a href="${C.packages?.length ? "#packages" : subUrl()}">${g("شوف","شوفي")} باقاتي ‹</a></div>` : ""}
   <header class="top"><div class="wrap">
     <a class="brand" href="#top"><span class="av">${safeUrl(C.photo) ? `<img src="${safeUrl(C.photo)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">` : esc(initial)}</span><span>${esc(C.name)}</span></a>
-    <nav class="nav">${C.sections.includes("about")?`<a href="#about">${(C.aboutLabel || cg("عن المدرب","عن المدربة"))}</a>`:""}${C.sections.includes("transformations")?`<a href="#results">النتائج</a>`:""}${C.sections.includes("packages")?`<a href="#packages">الباقات</a>`:""}${C.sections.includes("faq")?`<a href="#faq">الأسئلة</a>`:""}</nav>
+    <nav class="nav">${C.sections.includes("about")?`<a href="#about">${(C.aboutLabel || "عنّي")}</a>`:""}${C.sections.includes("transformations")?`<a href="#results">النتائج</a>`:""}${C.sections.includes("packages")?`<a href="#packages">باقاتي</a>`:""}${C.sections.includes("faq")?`<a href="#faq">الأسئلة</a>`:""}</nav>
     <a class="btn sm b-primary" href="${C.packages?.length ? "#packages" : subUrl()}">${esc(C.ctaShort || g("اشترك","اشتركي"))}</a>
   </div></header>
   <main class="wrap">${(C.sections||[]).map(k => S[k] ? S[k]() : "").join("")}</main>
@@ -1345,8 +1345,8 @@ document.getElementById("app").innerHTML = `
       ${contactBtn("b-ghost")}
     </div>
     <div class="foot-cols">
-      <div><b>الصفحة</b>${[["about",(C.aboutLabel || cg("عن المدرب","عن المدربة"))],["transformations","النتائج","results"],["packages","الباقات"],["steps",C.stepsTitle || "كيف يشتغل","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
-      ${waNum || altUrl || socials.length ? `<div><b>تواصل</b>${waNum ? `<a href="${wa()}" target="_blank" rel="noopener">واتساب</a>` : altUrl && !socials.some(([,u]) => safeUrl(u) === altUrl) ? `<a href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || "تواصل")}</a>` : ""}${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}</div>` : ""}
+      <div><b>روابطي</b>${[["about",(C.aboutLabel || "عنّي")],["transformations","النتائج","results"],["packages","باقاتي"],["steps",C.stepsTitle || "كيف تبدأ معي","how"],["faq","الأسئلة"]].filter(([k])=>C.sections.includes(k)).map(([k,l,id])=>`<a href="#${id||k}">${l}</a>`).join("")}</div>
+      ${waNum || altUrl || socials.length ? `<div><b>تواصل معي</b>${waNum ? `<a href="${wa()}" target="_blank" rel="noopener">واتساب</a>` : altUrl && !socials.some(([,u]) => safeUrl(u) === altUrl) ? `<a href="${altUrl}" target="_blank" rel="noopener">${esc(C.contactLabel || g("تواصل معي","تواصلي معي"))}</a>` : ""}${socials.map(([k,u])=>`<a href="${safeUrl(u)}" target="_blank" rel="noopener">${SOC[k]||esc(k)}</a>`).join("")}</div>` : ""}
       ${legal.length ? `<div><b>معلومات</b>${legal.map(([k,l])=>`<a href="${safeUrl(C.links[k])}" target="_blank" rel="noopener">${l}</a>`).join("")}</div>` : ""}
     </div>
     <div class="foot">
@@ -1357,7 +1357,7 @@ document.getElementById("app").innerHTML = `
   <svg class="wm" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><text x="600" y="200" text-anchor="middle">${esc(shortName)}</text></svg></footer>
   <div class="cta-bar">
     <a class="btn b-accent" href="${C.packages?.length ? "#packages" : subUrl()}">${esc(ctaMain)}</a>
-    ${waNum ? `<a class="btn b-secondary wa" href="${wa()}" target="_blank" rel="noopener" aria-label="تواصل واتساب">${ico("wa")}</a>` : ""}
+    ${waNum ? `<a class="btn b-secondary wa" href="${wa()}" target="_blank" rel="noopener" aria-label="راسلني واتساب">${ico("wa")}</a>` : ""}
   </div>
   ${C.themeSwitcher ? `<div class="switch" role="group" aria-label="الثيم">${[["midnight","ميدنايت"],["volt","فولت"],["sand","ساند"]].map(([k,l])=>`<button data-t="${k}">${l}</button>`).join("")}</div>` : ""}`;
 
